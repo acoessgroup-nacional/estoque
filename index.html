@@ -4,733 +4,839 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0A192F">
-<title>SGroup Nacional | Controle de Estoque & Ações</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script>
-  tailwind.config = {
-    darkMode: 'media',
-    theme: {
-      extend: {
-        fontFamily: { sans: ['Inter', 'sans-serif'] },
-        colors: {
-          navy: { DEFAULT: '#0A192F', light: '#132A4A', card: '#0F1E36', input: '#162847', border: '#1E355A' },
-          gold: { DEFAULT: '#D4AF37', hover: '#B5952F', light: '#E5C158' }
-        }
-      }
+<title>SGroup Nacional | Controle de Estoque & Ações</title>
+<style>
+  :root {
+    --bg-body: #F1F5F9;
+    --bg-card: #FFFFFF;
+    --bg-input: #F8FAFC;
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --navy: #0A192F;
+    --navy-light: #172A46;
+    --gold: #D4AF37;
+    --gold-hover: #B5952F;
+    --gold-bg: rgba(212, 175, 55, 0.14);
+    --green: #10B981;
+    --green-bg: rgba(16, 185, 129, 0.12);
+    --amber: #F59E0B;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --red: #EF4444;
+    --red-bg: rgba(239, 68, 68, 0.12);
+    --shadow: 0 4px 12px rgba(10, 25, 47, 0.06);
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-body: #070E1A;
+      --bg-card: #0F1E36;
+      --bg-input: #162847;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #1E355A;
+      --navy: #050B14;
+      --navy-light: #132542;
+      --gold: #E5C158;
+      --gold-hover: #D4AF37;
+      --gold-bg: rgba(229, 193, 88, 0.16);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
   }
-</script>
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg-body); color: var(--text-main); padding-bottom: 85px; -webkit-tap-highlight-color: transparent; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0A192F 0%, #132A4A 100%);
+    color: #FFFFFF;
+    padding: 16px 20px;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    color: #0A192F;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+  }
+  .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: 0.4px; }
+  .brand span { font-size: 12px; color: var(--gold); display: block; font-weight: 600; }
+
+  /* Desktop Nav */
+  .desktop-nav { display: none; gap: 8px; }
+  .nav-btn {
+    background: rgba(255,255,255,0.08);
+    color: #E2E8F0;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.16); }
+  .nav-btn.active { background: var(--gold); color: #0A192F; border-color: var(--gold); font-weight: 700; }
+
+  /* Mobile Bottom Nav */
+  .mobile-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    z-index: 100;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+  }
+  .mob-btn {
+    background: none; border: none; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 10px;
+    border-radius: 10px; flex: 1;
+  }
+  .mob-btn svg { width: 22px; height: 22px; }
+  .mob-btn.active { color: var(--gold); }
+  .mob-btn.active svg { stroke: var(--gold); }
+
+  @media (min-width: 768px) {
+    body { padding-bottom: 30px; }
+    .mobile-nav { display: none; }
+    .desktop-nav { display: flex; }
+  }
+
+  /* Container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 18px 16px; }
+  .view { display: none; animation: fadeIn 0.2s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--gold);
+  }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.amber::before { background: var(--amber); }
+  .kpi-card.red::before { background: var(--red); }
+  .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; color: var(--text-main); }
+  .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Section & Cards */
+  .section-title {
+    font-size: 16px; font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 900px) { .panel-grid { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .badge {
+    padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-gold { background: var(--gold-bg); color: var(--gold); }
+
+  /* Item List */
+  .item-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    gap: 10px;
+    background: var(--bg-input);
+  }
+  .item-row:last-child { margin-bottom: 0; }
+  .item-info { flex: 1; min-width: 0; }
+  .item-name { font-weight: 700; font-size: 14px; color: var(--text-main); margin-bottom: 3px; }
+  .item-meta { font-size: 12px; color: var(--text-muted); line-height: 1.35; }
+  .item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+
+  /* Buttons & Forms */
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 14px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: var(--gold); color: #0A192F; }
+  .btn-gold:hover { background: var(--gold-hover); }
+  .btn-navy { background: #0A192F; color: #FFFFFF; border: 1px solid var(--gold); }
+  .btn-green { background: var(--green); color: #FFFFFF; }
+  .btn-amber { background: var(--amber); color: #0A192F; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-block { width: 100%; padding: 13px; font-size: 15px; }
+
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text-muted); text-transform: uppercase; }
+  input, select, textarea {
+    width: 100%; padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+  /* Quick Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text-main); padding: 6px 11px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip:hover, .chip.selected { background: var(--gold); color: #0A192F; border-color: var(--gold); }
+
+  /* Search & Filter Bar */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .filter-bar input { flex: 1; min-width: 200px; }
+  .filter-bar select { width: auto; min-width: 150px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(5, 11, 20, 0.75);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 200;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; width: 100%; max-width: 480px;
+    padding: 20px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .close-btn { background: none; border: none; font-size: 22px; color: var(--text-muted); cursor: pointer; }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 80px; right: 16px; left: 16px; max-width: 400px; margin: 0 auto;
+    background: #0A192F; color: #FFFFFF; border-left: 4px solid var(--gold);
+    padding: 14px 16px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    z-index: 300; display: none; font-size: 14px; font-weight: 600;
+  }
+  .empty-msg { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 13px; }
+</style>
 </head>
-<body class="bg-slate-100 dark:bg-[#070E1A] text-slate-900 dark:text-slate-100 pb-24 md:pb-10 antialiased selection:bg-gold selection:text-navy">
+<body>
 
-  <!-- CABEÇALHO ADAPTATIVO -->
-  <header class="bg-gradient-to-r from-[#0A192F] to-[#132A4A] text-white px-4 py-3.5 border-b-[3px] border-gold sticky top-0 z-40 shadow-lg">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-gold text-navy rounded-xl flex items-center justify-center font-black text-xl shadow-md shrink-0">S</div>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-wide leading-tight">SGROUP NACIONAL</h1>
-          <span class="text-xs text-gold font-semibold block">Controle de Estoque & Ações</span>
-        </div>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">S</div>
+      <div>
+        <h1>SGROUP NACIONAL</h1>
+        <span>Controle de Materiais & Ações</span>
       </div>
-
-      <!-- NAVEGAÇÃO DESKTOP / TABLET -->
-      <nav class="hidden md:flex items-center gap-2">
-        <button onclick="switchTab('painel')" data-tab="painel" class="nav-tab active px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-gold text-navy">
-          📊 Painel ao Vivo
-        </button>
-        <button onclick="switchTab('movimentar')" data-tab="movimentar" class="nav-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white/10 text-slate-200 hover:bg-white/20">
-          🔄 Saída / Devolução
-        </button>
-        <button onclick="switchTab('estoque')" data-tab="estoque" class="nav-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white/10 text-slate-200 hover:bg-white/20">
-          📦 Estoque & Cadastro
-        </button>
-        <button onclick="switchTab('historico')" data-tab="historico" class="nav-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white/10 text-slate-200 hover:bg-white/20">
-          📋 Histórico
-        </button>
-      </nav>
     </div>
-  </header>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="sync-status" class="badge badge-gold" style="font-size:11px;">☁️ Sheets: Pronto</span>
+      <button class="btn btn-sm btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.25);" onclick="sincronizarComSheets(true)" title="Atualizar dados da planilha">🔄 Sync</button>
+    </div>
+    <nav class="desktop-nav">
+      <button class="nav-btn active" onclick="switchTab('painel', this)">📊 Painel ao Vivo</button>
+      <button class="nav-btn" onclick="switchTab('movimentar', this)">🔄 Saída / Devolução</button>
+      <button class="nav-btn" onclick="switchTab('estoque', this)">📦 Estoque & Cadastro</button>
+      <button class="nav-btn" onclick="switchTab('historico', this)">📋 Histórico</button>
+    </nav>
+  </div>
+</header>
 
-  <!-- NOTIFICAÇÃO TOAST -->
-  <div id="toast" class="fixed top-20 left-4 right-4 max-w-md mx-auto bg-navy text-white border-l-4 border-gold px-4 py-3.5 rounded-xl shadow-2xl z-50 hidden text-sm font-semibold transition-all"></div>
+<div id="toast" class="toast"></div>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="max-w-6xl mx-auto px-4 py-5">
+<main class="container">
 
-    <!-- ========================================== -->
-    <!-- ABA 1: PAINEL AO VIVO (DASHBOARD)          -->
-    <!-- ========================================== -->
-    <section id="view-painel" class="tab-view space-y-5">
-      
-      <!-- KPIs -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 shadow-sm border-l-4 border-l-gold">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Patrimônio Total</div>
-          <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold mt-1">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Unidades cadastradas</div>
+  <!-- ABA 1: PAINEL AO VIVO -->
+  <section id="view-painel" class="view active">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Patrimônio Total</div>
+        <div class="kpi-val" id="kpi-total">0</div>
+        <div class="kpi-sub">Unidades cadastradas</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Disponível Sede</div>
+        <div class="kpi-val" id="kpi-disp">0</div>
+        <div class="kpi-sub">Pronto para ação</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Em Trabalho (Rua)</div>
+        <div class="kpi-val" id="kpi-uso">0</div>
+        <div class="kpi-sub">Com consultores</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Esgotados / Alerta</div>
+        <div class="kpi-val" id="kpi-falta">0</div>
+        <div class="kpi-sub">0 un. na sede</div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap;">
+      <button class="btn btn-gold" onclick="abrirModalSaida()">⚡ Registrar Saída Rápida</button>
+      <button class="btn btn-outline" onclick="copiarResumoWhatsApp()">📲 Copiar Status p/ WhatsApp</button>
+      <button class="btn btn-outline" onclick="exportarCSV()">📥 Exportar Planilha (CSV)</button>
+    </div>
+
+    <div class="panel-grid">
+      <!-- COLUNA: EM TRABALHO -->
+      <div class="card">
+        <div class="card-header">
+          <h2 style="font-size:15px;">🚧 Em Trabalho (Na Rua)</h2>
+          <span class="badge badge-amber" id="badge-em-uso">0 itens</span>
         </div>
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 shadow-sm border-l-4 border-l-emerald-500">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Disponível Sede</div>
-          <div id="kpi-disp" class="text-2xl sm:text-3xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Pronto para ação</div>
-        </div>
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 shadow-sm border-l-4 border-l-amber-500">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Em Trabalho (Rua)</div>
-          <div id="kpi-uso" class="text-2xl sm:text-3xl font-extrabold mt-1 text-amber-600 dark:text-amber-400">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Com consultores</div>
-        </div>
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 shadow-sm border-l-4 border-l-rose-500">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Esgotados / Alerta</div>
-          <div id="kpi-falta" class="text-2xl sm:text-3xl font-extrabold mt-1 text-rose-600 dark:text-rose-400">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">0 un. na sede</div>
-        </div>
+        <div id="lista-em-trabalho"></div>
       </div>
 
-      <!-- AÇÕES RÁPIDAS -->
-      <div class="flex flex-wrap gap-2.5">
-        <button onclick="switchTab('movimentar')" class="bg-gold hover:bg-gold-hover text-navy font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-2">
-          ⚡ Registrar Saída Rápida
-        </button>
-        <button onclick="abrirModalPdf()" class="bg-navy hover:bg-navy-light text-gold border border-gold font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-2">
-          📄 Ler PDF & Agendar
-        </button>
-        <button onclick="copiarResumoWhatsApp()" class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border hover:border-gold text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-2">
-          📲 Copiar Status p/ WhatsApp
-        </button>
-        <button onclick="exportarCSV()" class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border hover:border-gold text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-2">
-          📥 Exportar Planilha (CSV)
-        </button>
+      <!-- COLUNA: DISPONÍVEIS NO ESTOQUE -->
+      <div class="card">
+        <div class="card-header">
+          <h2 style="font-size:15px;">✅ Disponíveis na Sede</h2>
+          <span class="badge badge-green" id="badge-disponiveis">0 itens</span>
+        </div>
+        <div id="lista-disponiveis"></div>
       </div>
+    </div>
+  </section>
 
-      <!-- AGENDAMENTOS FUTUROS (LIDOS DO PDF OU PROGRAMADOS) -->
-      <div id="box-agendamentos" class="hidden bg-white dark:bg-navy-card border border-sky-400/50 rounded-2xl p-4 sm:p-5 shadow-sm">
-        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-navy-border">
-          <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-sky-600 dark:text-sky-400">📅 Retiradas & Devoluções Agendadas (Via PDF)</h2>
-          <span id="badge-agendados" class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">0 agendados</span>
+  <!-- ABA 2: REGISTRAR SAÍDA / DEVOLUÇÃO -->
+  <section id="view-movimentar" class="view">
+    <div class="panel-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2 style="font-size:16px;">📤 Registrar Saída para Ação</h2>
+          <span class="badge badge-gold">Retirada</span>
         </div>
-        <div id="lista-agendamentos" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
-      </div>
-
-      <!-- DUAS COLUNAS LADO A LADO (DESKTOP/TABLET) E EMPILHADAS (CELULAR) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- COLUNA 1: EM TRABALHO (NA RUA) -->
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-navy-border">
-            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">🚧 Em Trabalho (Na Rua)</h2>
-            <span id="badge-em-uso" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">0 un. na rua</span>
+        <form onsubmit="registrarSaida(event)">
+          <div class="form-group">
+            <label>Material Disponível</label>
+            <select id="saida-item" required onchange="atualizarMaxSaida()"></select>
           </div>
-          <div id="resumo-categorias-uso" class="flex flex-wrap gap-1.5 mb-3"></div>
-          <div id="lista-em-trabalho" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- COLUNA 2: DISPONÍVEIS NA SEDE -->
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-navy-border">
-            <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-2">✅ Disponíveis na Sede</h2>
-            <span id="badge-disponiveis" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">0 un. livres</span>
+          <div class="form-group">
+            <label>Quantidade a Retirar <span id="saida-max-info" style="color:var(--gold);"></span></label>
+            <input type="number" id="saida-qtd" min="1" value="1" required>
           </div>
-          <div id="resumo-categorias-disp" class="flex flex-wrap gap-1.5 mb-3"></div>
-          <div id="lista-disponiveis" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- ABA 2: SAÍDA / DEVOLUÇÃO                   -->
-    <!-- ========================================== -->
-    <section id="view-movimentar" class="tab-view hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        
-        <!-- FORMULÁRIO DE SAÍDA -->
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-navy-border">
-            <h2 class="text-base font-extrabold">📤 Registrar Saída para Ação</h2>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-gold/20 text-amber-700 dark:text-gold">Retirada</span>
-          </div>
-
-          <form onsubmit="registrarSaida(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">Material Disponível</label>
-              <select id="saida-item" required onchange="atualizarMaxSaida()" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-medium focus:border-gold outline-none"></select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">
-                Quantidade a Retirar <span id="saida-max-info" class="text-amber-600 dark:text-gold font-extrabold"></span>
-              </label>
-              <input type="number" id="saida-qtd" min="1" value="1" required class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-bold focus:border-gold outline-none">
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">Responsável pela Retirada</label>
-              <input type="text" id="saida-resp" placeholder="Digite ou toque no nome abaixo" required class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm focus:border-gold outline-none">
-              <div class="flex flex-wrap gap-1.5 mt-2">
-                <button type="button" onclick="selecionarChip('saida-resp', 'Felipe Sousa')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Felipe Sousa</button>
-                <button type="button" onclick="selecionarChip('saida-resp', 'Ivanildo Almeida')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Ivanildo Almeida</button>
-                <button type="button" onclick="selecionarChip('saida-resp', 'Evandro de Brito')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Evandro de Brito</button>
-                <button type="button" onclick="selecionarChip('saida-resp', 'Paulo Vitor')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Paulo Vitor</button>
-                <button type="button" onclick="selecionarChip('saida-resp', 'Nicolas Ferreira')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Nicolas Ferreira</button>
-                <button type="button" onclick="selecionarChip('saida-resp', 'Jonas Anthony')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Jonas Anthony</button>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">Local da Ação / Ponto</label>
-              <input type="text" id="saida-local" placeholder="Ex: Messejana, Mercado São Sebastião..." required class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm focus:border-gold outline-none">
-              <div class="flex flex-wrap gap-1.5 mt-2">
-                <button type="button" onclick="selecionarChip('saida-local', 'Sede Fortaleza Montese')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Sede Fortaleza Montese</button>
-                <button type="button" onclick="selecionarChip('saida-local', 'Messejana')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Messejana</button>
-                <button type="button" onclick="selecionarChip('saida-local', 'Mercado São Sebastião')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Mercado São Sebastião</button>
-                <button type="button" onclick="selecionarChip('saida-local', 'North Shopping Jóquei')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">North Shopping Jóquei</button>
-                <button type="button" onclick="selecionarChip('saida-local', 'Maracanaú')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Maracanaú</button>
-                <button type="button" onclick="selecionarChip('saida-local', 'Caucaia')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:bg-gold hover:text-navy hover:border-gold transition">Caucaia</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">📅 Data Prevista de Devolução</label>
-                <input type="date" id="saida-prev-data" required class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-semibold focus:border-gold outline-none">
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">⏰ Hora Prevista</label>
-                <input type="time" id="saida-prev-hora" value="18:00" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-semibold focus:border-gold outline-none">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">Observação de Saída (Opcional)</label>
-              <input type="text" id="saida-obs" placeholder="Ex: Levando na Van SGroup" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm focus:border-gold outline-none">
-            </div>
-
-            <button type="submit" class="w-full bg-gold hover:bg-gold-hover text-navy font-extrabold text-sm py-3.5 rounded-xl shadow-md transition active:scale-95">
-              Confirmar Saída de Material
-            </button>
-          </form>
-        </div>
-
-        <!-- DEVOLUÇÕES PENDENTES -->
-        <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-navy-border">
-            <h2 class="text-base font-extrabold">📥 Devoluções Pendentes</h2>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">Check-in</span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-            Toque em <strong>Devolver</strong> quando o responsável retornar com o equipamento para a sede (permite devolução parcial ou total).
-          </p>
-          <div id="lista-devolucoes-rapidas" class="space-y-2.5"></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- ABA 3: ESTOQUE COMPLETO & CADASTRO FÁCIL   -->
-    <!-- ========================================== -->
-    <section id="view-estoque" class="tab-view hidden space-y-5">
-      
-      <!-- FORMULÁRIO DE CADASTRO -->
-      <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 sm:p-5 shadow-sm">
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-navy-border">
-          <h2 class="text-base font-extrabold">➕ Cadastro Rápido de Novo Material</h2>
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-gold/20 text-amber-700 dark:text-gold">Preenchimento Fácil</span>
-        </div>
-
-        <form onsubmit="cadastrarMaterial(event)" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Nome do Material</label>
-              <input type="text" id="novo-nome" placeholder="Ex: Tenda 3x3 Azul SGroup" required class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm focus:border-gold outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Categoria</label>
-              <select id="novo-cat" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm focus:border-gold outline-none">
-                <option value="Stands & Tendas">Stands & Tendas</option>
-                <option value="Wind Banners & Sinalização">Wind Banners & Sinalização</option>
-                <option value="Som & Eletrônicos">Som & Eletrônicos</option>
-                <option value="Ferramentas & Elétrica">Ferramentas & Elétrica</option>
-                <option value="Apoio & Brindes">Apoio & Brindes</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Quantidade Total</label>
-              <input type="number" id="novo-qtd" min="1" value="1" required class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-bold focus:border-gold outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Estado / Observação</label>
-              <input type="text" id="novo-obs" placeholder="Ex: Perfeito estado, completo" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm focus:border-gold outline-none">
+          <div class="form-group">
+            <label>Responsável pela Retirada</label>
+            <input type="text" id="saida-resp" placeholder="Digite ou toque no nome abaixo" required>
+            <div class="chips" id="chips-resp">
+              <span class="chip" onclick="selecionarChip('saida-resp', 'Felipe Sousa')">Felipe Sousa</span>
+              <span class="chip" onclick="selecionarChip('saida-resp', 'Ivanildo Almeida')">Ivanildo Almeida</span>
+              <span class="chip" onclick="selecionarChip('saida-resp', 'Evandro de Brito')">Evandro de Brito</span>
+              <span class="chip" onclick="selecionarChip('saida-resp', 'Paulo Vitor')">Paulo Vitor</span>
+              <span class="chip" onclick="selecionarChip('saida-resp', 'Nicolas Ferreira')">Nicolas Ferreira</span>
+              <span class="chip" onclick="selecionarChip('saida-resp', 'Jonas Anthony')">Jonas Anthony</span>
             </div>
           </div>
-
-          <div class="flex flex-wrap gap-2.5 pt-1">
-            <button type="submit" class="bg-gold hover:bg-gold-hover text-navy font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition active:scale-95">
-              Salvar no Inventário
-            </button>
-            <button type="button" onclick="abrirModalConfirmacao('restaurar')" class="bg-slate-100 dark:bg-navy-input border border-slate-200 dark:border-navy-border hover:border-gold text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
-              🔄 Restaurar Inventário Oficial (24 itens)
-            </button>
+          <div class="form-group">
+            <label>Local da Ação / Ponto</label>
+            <input type="text" id="saida-local" placeholder="Ex: Messejana, Mercado São Sebastião..." required>
+            <div class="chips">
+              <span class="chip" onclick="selecionarChip('saida-local', 'Sede Fortaleza (Montese)')">Sede Montese</span>
+              <span class="chip" onclick="selecionarChip('saida-local', 'Messejana')">Messejana</span>
+              <span class="chip" onclick="selecionarChip('saida-local', 'Mercado São Sebastião')">Mercado S. Sebastião</span>
+              <span class="chip" onclick="selecionarChip('saida-local', 'North Shopping Jóquei')">Shopping Jóquei</span>
+              <span class="chip" onclick="selecionarChip('saida-local', 'Maracanaú')">Maracanaú</span>
+              <span class="chip" onclick="selecionarChip('saida-local', 'Caucaia')">Caucaia</span>
+            </div>
           </div>
+          <div class="form-group">
+            <label>Observação de Saída (Opcional)</label>
+            <input type="text" id="saida-obs" placeholder="Ex: Levando na Van SGroup">
+          </div>
+          <div class="form-group">
+            <label>Previsão de Devolução (Data e Hora)</label>
+            <input type="datetime-local" id="saida-devolucao">
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">Confirmar Saída de Material</button>
         </form>
-      </div>
-
-      <!-- CATÁLOGO COMPLETO -->
-      <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 sm:p-5 shadow-sm">
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-navy-border">
-          <h2 class="text-base font-extrabold">📦 Inventário Completo SGroup</h2>
-          <span id="badge-catalogo" class="px-2.5 py-1 rounded-full text-xs font-bold bg-gold/20 text-amber-700 dark:text-gold">24 itens</span>
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;">
+        <div class="card-header" style="border:none;padding-bottom:6px;margin-bottom:8px;">
+          <h3 style="font-size:14px;">📄 Ler PDF & Agendar Retirada / Devolução</h3>
+          <span class="badge badge-gold">PDF</span>
         </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+          Selecione um PDF de ação ou inventário para ler itens e agendar retirada/devolução na planilha.
+        </p>
+        <input type="file" id="pdf-input" accept="application/pdf" onchange="processarPDF(event)" style="padding:8px;font-size:13px;">
+        <div id="pdf-resultado" style="margin-top:12px;"></div>
+      </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5 mb-4">
-          <input type="text" id="busca-estoque" placeholder="🔍 Buscar stand, extensão, rádio, tenda..." oninput="renderizarTudo()" class="flex-1 p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm focus:border-gold outline-none">
-          <select id="filtro-status" onchange="renderizarTudo()" class="p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-semibold focus:border-gold outline-none">
-            <option value="todos">Todos os Status</option>
-            <option value="disponivel">Com Saldo na Sede</option>
-            <option value="em_uso">Com Unidade na Rua</option>
-            <option value="esgotado">Sem Saldo na Sede (0 un.)</option>
-          </select>
+      <div class="card">
+        <div class="card-header">
+          <h2 style="font-size:16px;">📥 Devoluções Pendentes</h2>
+          <span class="badge badge-amber">Check-in</span>
         </div>
-
-        <div id="lista-catalogo" class="space-y-2.5"></div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+          Clique em <b>Devolver</b> assim que o responsável retornar com o equipamento para a sede.
+        </p>
+        <div id="lista-devolucoes-rapidas"></div>
       </div>
+    </div>
+  </section>
 
-    </section>
-
-    <!-- ========================================== -->
-    <!-- ABA 4: HISTÓRICO DE MOVIMENTAÇÕES          -->
-    <!-- ========================================== -->
-    <section id="view-historico" class="tab-view hidden">
-      <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl p-4 sm:p-5 shadow-sm">
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-navy-border">
-          <h2 class="text-base font-extrabold">📋 Histórico de Entradas e Saídas</h2>
-          <button onclick="abrirModalConfirmacao('limpar_historico')" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-navy-border hover:border-rose-500 hover:text-rose-500 transition">
-            Limpar Log
-          </button>
+  <!-- ABA 3: ESTOQUE COMPLETO & CADASTRO FÁCIL -->
+  <section id="view-estoque" class="view">
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header">
+        <h2 style="font-size:16px;">➕ Cadastro Rápido de Novo Material</h2>
+        <span class="badge badge-gold">Preenchimento Fácil</span>
+      </div>
+      <form onsubmit="cadastrarMaterial(event)">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+          <div class="form-group" style="margin:0;">
+            <label>Nome do Material / Equipamento</label>
+            <input type="text" id="novo-nome" placeholder="Ex: Tenda 3x3 Azul SGroup" required>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Categoria</label>
+            <select id="novo-cat">
+              <option value="Stands & Tendas">Stands & Tendas</option>
+              <option value="Wind Banners & Sinalização">Wind Banners & Sinalização</option>
+              <option value="Som & Eletrônicos">Som & Eletrônicos</option>
+              <option value="Ferramentas & Elétrica">Ferramentas & Elétrica</option>
+              <option value="Apoio & Brindes">Apoio & Brindes</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Quantidade Total</label>
+            <input type="number" id="novo-qtd" min="1" value="1" required>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>Estado / Observação</label>
+            <input type="text" id="novo-obs" placeholder="Ex: Perfeito estado, completo">
+          </div>
         </div>
-        <div id="lista-historico" class="space-y-2.5"></div>
-      </div>
-    </section>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-gold">Salvar no Inventário</button>
+          <button type="button" class="btn btn-outline" onclick="restaurarPadrao()">Restaurar Inventário Oficial PDF</button>
+        </div>
+      </form>
+    </div>
 
-  </main>
-
-  <!-- NAVEGAÇÃO INFERIOR FIXA PARA CELULAR -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-navy-card border-t border-slate-200 dark:border-navy-border flex justify-around py-2 px-1 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
-    <button onclick="switchTab('painel')" data-tab="painel" class="mob-tab active flex-1 flex flex-col items-center gap-1 py-1 text-[11px] font-bold text-amber-600 dark:text-gold">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
-      Painel
-    </button>
-    <button onclick="switchTab('movimentar')" data-tab="movimentar" class="mob-tab flex-1 flex flex-col items-center gap-1 py-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
-      Saída/Volta
-    </button>
-    <button onclick="switchTab('estoque')" data-tab="estoque" class="mob-tab flex-1 flex flex-col items-center gap-1 py-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-      Estoque
-    </button>
-    <button onclick="switchTab('historico')" data-tab="historico" class="mob-tab flex-1 flex flex-col items-center gap-1 py-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      Histórico
-    </button>
-  </nav>
-
-  <!-- MODAL DE DEVOLUÇÃO -->
-  <div id="modal-devolucao" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-navy-border pb-3">
-        <h3 class="text-base font-extrabold">📥 Confirmar Devolução</h3>
-        <button onclick="fecharModal('modal-devolucao')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+    <div class="card">
+      <div class="card-header">
+        <h2 style="font-size:16px;">📦 Inventário Completo SGroup</h2>
+        <span class="badge badge-gold" id="badge-catalogo">22 itens</span>
       </div>
-      <input type="hidden" id="dev-aloc-id">
-      <p id="dev-descricao" class="text-sm leading-relaxed bg-slate-50 dark:bg-navy-input p-3 rounded-xl border border-slate-200 dark:border-navy-border"></p>
-      <div>
-        <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Quantidade Devolvida</label>
-        <input type="number" id="dev-qtd" min="1" required class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-bold outline-none focus:border-gold">
-      </div>
-      <div>
-        <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Estado do Equipamento na Volta</label>
-        <select id="dev-estado" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm outline-none focus:border-gold">
-          <option value="OK - Sem novas avarias">OK - Sem novas avarias</option>
-          <option value="Atenção - Necessita reparo/limpeza">Atenção - Necessita reparo/limpeza</option>
-          <option value="Incompleto - Faltando peça">Incompleto - Faltando peça</option>
+      <div class="filter-bar">
+        <input type="text" id="busca-estoque" placeholder="🔍 Buscar stand, extensão, rádio, tenda..." oninput="renderizarTudo()">
+        <select id="filtro-status" onchange="renderizarTudo()">
+          <option value="todos">Todos os Status</option>
+          <option value="disponivel">Com Saldo na Sede</option>
+          <option value="em_uso">Com Unidade na Rua</option>
+          <option value="esgotado">Sem Saldo na Sede (0 un.)</option>
         </select>
       </div>
-      <button onclick="confirmarDevolucao()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition">
-        Confirmar Entrada no Estoque
-      </button>
+      <div id="lista-catalogo"></div>
+    </div>
+  </section>
+
+  <!-- ABA 4: HISTÓRICO DE MOVIMENTAÇÕES -->
+  <section id="view-historico" class="view">
+    <div class="card">
+      <div class="card-header">
+        <h2 style="font-size:16px;">📋 Histórico de Entradas e Saídas</h2>
+        <button class="btn btn-sm btn-outline" onclick="limparHistorico()">Limpar Log</button>
+      </div>
+      <div id="lista-historico"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- NAVEGAÇÃO INFERIOR MOBILE -->
+<nav class="mobile-nav">
+  <button class="mob-btn active" onclick="switchTab('painel', this)">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+    Painel
+  </button>
+  <button class="mob-btn" onclick="switchTab('movimentar', this)">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+    Saída/Volta
+  </button>
+  <button class="mob-btn" onclick="switchTab('estoque', this)">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+    Estoque
+  </button>
+  <button class="mob-btn" onclick="switchTab('historico', this)">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    Histórico
+  </button>
+</nav>
+
+<!-- MODAL DE DEVOLUÇÃO -->
+<div class="modal-backdrop" id="modal-devolucao">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="font-size:16px;">📥 Confirmar Devolução</h3>
+      <button class="close-btn" onclick="fecharModal('modal-devolucao')">&times;</button>
+    </div>
+    <input type="hidden" id="dev-aloc-id">
+    <p id="dev-descricao" style="font-size:14px; margin-bottom:14px; line-height:1.4;"></p>
+    <div class="form-group">
+      <label>Quantidade Devolvida</label>
+      <input type="number" id="dev-qtd" min="1" required>
+    </div>
+    <div class="form-group">
+      <label>Estado na Devolução</label>
+      <select id="dev-estado">
+        <option value="OK - Sem novas avarias">OK - Sem novas avarias</option>
+        <option value="Atenção - Necessita reparo/limpeza">Atenção - Necessita reparo/limpeza</option>
+        <option value="Incompleto - Faltando peça">Incompleto - Faltando peça</option>
+      </select>
+    </div>
+    <button class="btn btn-green btn-block" onclick="confirmarDevolucao()">Confirmar Entrada no Estoque</button>
+  </div>
+</div>
+
+<!-- MODAL EDITAR MATERIAL -->
+<div class="modal-backdrop" id="modal-editar">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="font-size:16px;">✏️ Editar Material</h3>
+      <button class="close-btn" onclick="fecharModal('modal-editar')">&times;</button>
+    </div>
+    <input type="hidden" id="edit-id">
+    <div class="form-group">
+      <label>Nome do Material</label>
+      <input type="text" id="edit-nome">
+    </div>
+    <div class="form-group">
+      <label>Quantidade Total Patrimônio</label>
+      <input type="number" id="edit-total" min="1">
+    </div>
+    <div class="form-group">
+      <label>Estado / Observações</label>
+      <textarea id="edit-obs" rows="3"></textarea>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-gold" style="flex:1;" onclick="salvarEdicao()">Salvar Alterações</button>
+      <button class="btn btn-outline" style="color:var(--red); border-color:var(--red);" onclick="excluirMaterial()">Excluir</button>
     </div>
   </div>
-
-  <!-- MODAL EDITAR MATERIAL -->
-  <div id="modal-editar" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-navy-border pb-3">
-        <h3 class="text-base font-extrabold">✏️ Editar Material</h3>
-        <button onclick="fecharModal('modal-editar')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
-      </div>
-      <input type="hidden" id="edit-id">
-      <div>
-        <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Nome do Material</label>
-        <input type="text" id="edit-nome" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm outline-none focus:border-gold">
-      </div>
-      <div>
-        <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Quantidade Total Patrimônio</label>
-        <input type="number" id="edit-total" min="1" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm font-bold outline-none focus:border-gold">
-      </div>
-      <div>
-        <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Estado / Observações</label>
-        <textarea id="edit-obs" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-sm outline-none focus:border-gold"></textarea>
-      </div>
-      <div class="flex gap-2.5 pt-1">
-        <button onclick="salvarEdicao()" class="flex-1 bg-gold hover:bg-gold-hover text-navy font-extrabold text-sm py-3 rounded-xl shadow-sm transition">Salvar</button>
-        <button onclick="excluirMaterial()" class="px-4 py-3 rounded-xl text-sm font-bold border border-rose-500 text-rose-500 hover:bg-rose-500 hover:text-white transition">Excluir</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE CONFIRMAÇÃO PERSONALIZADO (SEM WINDOW.CONFIRM) -->
-  <div id="modal-confirm" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4">
-      <h3 id="confirm-titulo" class="text-base font-extrabold">Confirmar Ação</h3>
-      <p id="confirm-texto" class="text-sm text-slate-600 dark:text-slate-300"></p>
-      <div class="flex gap-2.5 justify-end pt-2">
-        <button onclick="fecharModal('modal-confirm')" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-navy-border">Cancelar</button>
-        <button id="confirm-btn-ok" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gold text-navy">Confirmar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL LEITOR DE PDF & AGENDAMENTO AUTOMÁTICO -->
-  <div id="modal-pdf" class="fixed inset-0 bg-slate-950/75 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border rounded-2xl w-full max-w-2xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-navy-border pb-3">
-        <h3 class="text-base font-extrabold flex items-center gap-2">📄 Leitor de PDF & Agendamento Automático</h3>
-        <button onclick="fecharModal('modal-pdf')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
-      </div>
-
-      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-        Selecione o PDF de inventário ou ordem de ação da <strong>SGroup Nacional</strong>. O sistema lê automaticamente os itens, quantidades, datas e responsáveis para programar a retirada e a devolução.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 dark:bg-navy-input p-3.5 rounded-xl border border-slate-200 dark:border-navy-border">
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Responsável Padrão</label>
-          <input type="text" id="pdf-resp" value="Equipe de Ações" class="w-full p-2.5 rounded-lg bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border text-xs font-semibold outline-none focus:border-gold">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Data Retirada</label>
-          <input type="date" id="pdf-data-ret" class="w-full p-2.5 rounded-lg bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border text-xs font-semibold outline-none focus:border-gold">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Data Devolução</label>
-          <input type="date" id="pdf-data-dev" class="w-full p-2.5 rounded-lg bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border text-xs font-semibold outline-none focus:border-gold">
-        </div>
-      </div>
-
-      <label class="flex flex-col items-center justify-center border-2 border-dashed border-gold/60 hover:border-gold rounded-2xl p-6 cursor-pointer bg-gold/5 transition text-center">
-        <span class="text-2xl mb-1">📂</span>
-        <span class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Toque para escolher o arquivo PDF</span>
-        <span class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Extrai itens, datas e agenda retirada + devolução</span>
-        <input type="file" id="pdf-file-input" accept="application/pdf" class="hidden" onchange="processarArquivoPDF(event)">
-      </label>
-
-      <div id="pdf-status" class="hidden text-xs font-bold text-amber-600 dark:text-gold">⏳ Lendo páginas do PDF...</div>
-
-      <div id="pdf-preview-box" class="hidden space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase text-slate-500">Itens Identificados no PDF:</span>
-          <span id="pdf-qtd-encontrada" class="text-xs font-bold text-emerald-600 dark:text-emerald-400"></span>
-        </div>
-        <div id="pdf-itens-lista" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
-        <div class="flex flex-wrap gap-2 pt-2">
-          <button onclick="confirmarAgendamentoPDF('agendar')" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow-sm transition">
-            📅 Agendar Retirada & Devolução
-          </button>
-          <button onclick="confirmarAgendamentoPDF('retirar_agora')" class="flex-1 bg-gold hover:bg-gold-hover text-navy font-extrabold text-xs py-3 px-4 rounded-xl shadow-sm transition">
-            ⚡ Dar Saída Agora c/ Devolução
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+</div>
 
 <script>
-// Configuração do Worker do PDF.js
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-}
+const SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbyIV5H_ylGyMeSf1uDXAyhtcdEcuSoudChM2pjVPbpbTh12ADWoFiHVe5ddTlxThOr_xw/exec";
 
-// =========================================================================
-// 1. DADOS INICIAIS: TODOS OS 24 ITENS DO INVENTÁRIO OFICIAL SGROUP NACIONAL
-// =========================================================================
-const INVENTARIO_OFICIAL = [
-  { id: 1, nome: "Extensão Elétrica em Rolo 50m", cat: "Ferramentas & Elétrica", total: 1, obs: "Carretel azul profissional com 3 tomadas integradas e suporte metálico" },
-  { id: 2, nome: "Cones de Sinalização", cat: "Wind Banners & Sinalização", total: 5, obs: "Laranja e branco com logo S, faixas refletivas, perfeito estado" },
-  { id: 3, nome: "Furadeira Black+Decker", cat: "Ferramentas & Elétrica", total: 1, obs: "Furadeira/Parafusadeira laranja em perfeito estado, com broca e chave de mandril" },
-  { id: 4, nome: "Stand Promocional Unid. 01", cat: "Stands & Tendas", total: 1, obs: "Completo (tampo, prateleira, hastes e painel SGroup), avarias leves no painel" },
-  { id: 5, nome: "Stand Promocional Unid. 02", cat: "Stands & Tendas", total: 1, obs: "Completo, com avaria na parte superior da divulgação (testeira/topo)" },
-  { id: 6, nome: "Stand Promocional Unid. 03", cat: "Stands & Tendas", total: 1, obs: "Incompleto: faltando hastes de apoio da testeira e testeira sem os 2 ganchos" },
-  { id: 7, nome: "Stand Promocional Unid. 04", cat: "Stands & Tendas", total: 1, obs: "Pequenas avarias: base e hastes completos, porém faltando testeira/arte superior" },
-  { id: 8, nome: "Stand Promocional Unid. 05", cat: "Stands & Tendas", total: 1, obs: "Bastante incompleto: bancada e painel ok; faltando todas as hastes e sem testeira" },
-  { id: 9, nome: "Stand Promocional Unid. 06", cat: "Stands & Tendas", total: 1, obs: "Bancada e conjunto de hastes de sustentação presentes. Faltando testeira superior" },
-  { id: 10, nome: "Stand Promocional Unid. 07", cat: "Stands & Tendas", total: 1, obs: "Completo (ferros, base e testeira), faltando apenas os ganchos de fixação da testeira" },
-  { id: 11, nome: "Stand Promocional Unid. 08", cat: "Stands & Tendas", total: 1, obs: "Base, painel e ferros completos (avarias leves). Faltando testeira superior" },
-  { id: 12, nome: "Maleta de Ferramentas em Alumínio", cat: "Ferramentas & Elétrica", total: 1, obs: "Excelente estado, completa (chaves de boca/luneta, alicates, roquete e chaves de caixa)" },
-  { id: 13, nome: "Suportes/Bases Plásticas Wind Banner", cat: "Wind Banners & Sinalização", total: 6, obs: "Bases pretas com marcas de uso em algumas unidades, mas em perfeito estado de uso" },
-  { id: 14, nome: "Extensão Elétrica 50m Cabo Preto", cat: "Ferramentas & Elétrica", total: 1, obs: "Bom estado de conservação, com plugue injetado e conector fêmea" },
-  { id: 15, nome: "Extensão Elétrica 20m com Emendas", cat: "Ferramentas & Elétrica", total: 1, obs: "Possui emendas ao longo do cabo; em condições funcionais de uso" },
-  { id: 16, nome: "Banners Wind Banner", cat: "Wind Banners & Sinalização", total: 6, obs: "Banners promocionais em bom estado de conservação (impressão gráfica preservada)" },
-  { id: 17, nome: "Caixa de Som Portátil Unid. 01", cat: "Som & Eletrônicos", total: 1, obs: "Amplificada com alça; placa de carregamento adaptada com cabo direto; acompanha 1 microfone" },
-  { id: 18, nome: "Caixa de Som Portátil Unid. 02", cat: "Som & Eletrônicos", total: 1, obs: "Amplificada com alça; bom estado de conservação; acompanha 2 microfones e 1 controle remoto" },
-  { id: 19, nome: "Tenda Inflável Azul", cat: "Stands & Tendas", total: 4, obs: "Tenda promocional SGroup Nacional em bom estado, pequenas avarias do tempo, perfeitas condições" },
-  { id: 20, nome: "Caixa Térmica Cooler MOR", cat: "Apoio & Brindes", total: 1, obs: "Cooler plástico azul e branco em bom estado de conservação" },
-  { id: 21, nome: "Ferros/Hastes Wind Banner", cat: "Wind Banners & Sinalização", total: 6, obs: "Hastes de suporte para Wind Banner, todos em bom estado de conservação" },
-  { id: 22, nome: "Headset TecDrive F-7", cat: "Som & Eletrônicos", total: 2, obs: "Fone com microfone em ótimas condições (para televendas / trabalho com notebook)" },
-  { id: 23, nome: "Kit Rádios Walkie-Talkie B-MAX", cat: "Som & Eletrônicos", total: 4, obs: "Todos em perfeitas condições; inclui 4 rádios, 4 carregadores de mesa e 4 fones de ouvido" },
-  { id: 24, nome: "Tenda Grande Inflável", cat: "Stands & Tendas", total: 1, obs: "Tenda grande inflável SGroup com pequenas avarias e boas condições de uso" }
+const INVENTARIO_BASE_24 = [
+  { id: 1, nome: "Extensão Elétrica em Rolo Profissional (50m)", cat: "Ferramentas & Elétrica", total: 1, obs: "Carretel azul com 3 tomadas integradas e suporte metálico" },
+  { id: 2, nome: "Cones de Sinalização Laranja e Branco (Logo S)", cat: "Wind Banners & Sinalização", total: 5, obs: "Perfeito estado / Cones flexíveis com faixas refletivas" },
+  { id: 3, nome: "Furadeira / Parafusadeira Black+Decker Laranja", cat: "Ferramentas & Elétrica", total: 1, obs: "Perfeito estado / Acompanha 1 chave de mandril e 1 broca" },
+  { id: 4, nome: "Stand Promocional / Balcão SGroup - Unid. 01", cat: "Stands & Tendas", total: 1, obs: "Completo (tampo, prateleira, hastes e painel), avarias leves no painel" },
+  { id: 5, nome: "Stand Promocional / Balcão SGroup - Unid. 02", cat: "Stands & Tendas", total: 1, obs: "Completo, com avaria na parte superior da divulgação (testeira/topo)" },
+  { id: 6, nome: "Stand Promocional / Balcão SGroup - Unid. 03", cat: "Stands & Tendas", total: 1, obs: "Incompleto: faltando hastes da testeira e testeira sem ganchos" },
+  { id: 7, nome: "Stand Promocional / Balcão SGroup - Unid. 04", cat: "Stands & Tendas", total: 1, obs: "Base e hastes completos, faltando testeira/arte superior" },
+  { id: 8, nome: "Stand Promocional / Balcão SGroup - Unid. 05", cat: "Stands & Tendas", total: 1, obs: "Incompleto: bancada e painel ok; faltando todas as hastes e testeira" },
+  { id: 9, nome: "Stand Promocional / Balcão SGroup - Unid. 06", cat: "Stands & Tendas", total: 1, obs: "Bancada e conjunto de hastes presentes. Faltando testeira superior" },
+  { id: 10, nome: "Stand Promocional / Balcão SGroup - Unid. 07", cat: "Stands & Tendas", total: 1, obs: "Completo (ferros, base e testeira), faltando apenas ganchos da testeira" },
+  { id: 11, nome: "Stand Promocional / Balcão SGroup - Unid. 08", cat: "Stands & Tendas", total: 1, obs: "Base, painel e ferros completos (avarias leves). Faltando testeira" },
+  { id: 12, nome: "Maleta / Jogo de Ferramentas Completo em Alumínio", cat: "Ferramentas & Elétrica", total: 1, obs: "Excelente estado, completa (chaves de boca/luneta, alicates, roquete)" },
+  { id: 13, nome: "Suportes / Bases Plásticas para Wind Banner (Pretas)", cat: "Wind Banners & Sinalização", total: 6, obs: "Marcas de uso em algumas unidades, perfeito estado de uso" },
+  { id: 14, nome: "Extensão Elétrica de 50 Metros (Cabo Preto)", cat: "Ferramentas & Elétrica", total: 1, obs: "Bom estado de conservação, plugue injetado e conector fêmea" },
+  { id: 15, nome: "Extensão Elétrica de 20 Metros com Emendas", cat: "Ferramentas & Elétrica", total: 1, obs: "Possui emendas ao longo do cabo; funcional" },
+  { id: 16, nome: "Banners para Wind Banner / Promocionais", cat: "Wind Banners & Sinalização", total: 6, obs: "Bom estado de conservação (impressão gráfica preservada)" },
+  { id: 17, nome: "Caixa de Som Amplificada Portátil c/ Alça - Unid. 01", cat: "Som & Eletrônicos", total: 1, obs: "Placa de carregamento adaptada com cabo direto; 1 microfone" },
+  { id: 18, nome: "Caixa de Som Amplificada Portátil c/ Alça - Unid. 02", cat: "Som & Eletrônicos", total: 1, obs: "Bom estado; acompanha 2 microfones e 1 controle remoto" },
+  { id: 19, nome: "Tenda Inflável Promocional Azul (SGroup Nacional)", cat: "Stands & Tendas", total: 4, obs: "Bom estado, pequenas marcas do tempo, perfeitas condições de uso" },
+  { id: 20, nome: "Caixa Térmica / Cooler Plástico MOR (Azul/Branco)", cat: "Apoio & Brindes", total: 1, obs: "Em bom estado de conservação" },
+  { id: 21, nome: "Ferros / Hastes de Suporte para Wind Banner", cat: "Wind Banners & Sinalização", total: 6, obs: "Todos em bom estado de conservação" },
+  { id: 22, nome: "Headset / Fone com Microfone (TecDrive F-7)", cat: "Som & Eletrônicos", total: 2, obs: "Ótimas condições (televendas / trabalho com notebook)" },
+  { id: 23, nome: "Kit Rádios Comunicadores Walkie-Talkie (B-MAX)", cat: "Som & Eletrônicos", total: 4, obs: "Perfeitas condições; 4 rádios, 4 carregadores e 4 fones" },
+  { id: 24, nome: "Tenda Grande Inflável SGroup", cat: "Stands & Tendas", total: 1, obs: "Pequenas avarias com boa condição de uso" }
 ];
 
-// =========================================================================
-// 2. ESTADO E PERSISTÊNCIA (LOCALSTORAGE)
-// =========================================================================
-let materiais = JSON.parse(localStorage.getItem('sgroup_v2_materiais')) || JSON.parse(JSON.stringify(INVENTARIO_OFICIAL));
-let alocacoes = JSON.parse(localStorage.getItem('sgroup_v2_alocacoes')) || [];
-let agendamentos = JSON.parse(localStorage.getItem('sgroup_v2_agendamentos')) || [];
-let historico = JSON.parse(localStorage.getItem('sgroup_v2_historico')) || [];
-let itensExtraidosPDF = [];
+function agruparStands(lista) {
+  const stands = lista.filter(i => /^Stand Promocional/i.test(i.nome));
+  if (stands.length <= 1) return lista.map(i => ({ ...i }));
+  const outros = lista.filter(i => !/^Stand Promocional/i.test(i.nome)).map(i => ({ ...i }));
+  const totalStands = stands.reduce((acc, s) => acc + (Number(s.total) || 1), 0);
+  const standUnificado = {
+    id: 4,
+    nome: "Stand Promocional / Balcão SGroup (Unificado)",
+    cat: "Stands & Tendas",
+    total: totalStands,
+    obs: "8 unidades consolidadas (Unid. 01 a 08; avarias/testeiras variadas conforme vistoria)"
+  };
+  return [standUnificado, ...outros];
+}
+
+const INVENTARIO_OFICIAL = agruparStands(INVENTARIO_BASE_24);
+
+let materiais = JSON.parse(localStorage.getItem('sgroup_materiais')) || JSON.parse(JSON.stringify(INVENTARIO_OFICIAL));
+let alocacoes = JSON.parse(localStorage.getItem('sgroup_alocacoes')) || [];
+let historico = JSON.parse(localStorage.getItem('sgroup_historico')) || [];
+
+function salvarCacheLocal() {
+  localStorage.setItem('sgroup_materiais', JSON.stringify(materiais));
+  localStorage.setItem('sgroup_alocacoes', JSON.stringify(alocacoes));
+  localStorage.setItem('sgroup_historico', JSON.stringify(historico));
+}
+
+function setSyncStatus(texto, cls = "badge-gold") {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  el.textContent = texto;
+  el.className = `badge ${cls}`;
+}
+
+async function enviarParaSheets(payload) {
+  if (!SHEETS_API_URL) return;
+  setSyncStatus("☁️ Salvando...", "badge-amber");
+  try {
+    await fetch(SHEETS_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    setSyncStatus("☁️ Sheets Sincronizado", "badge-green");
+  } catch (err) {
+    console.error("Erro ao enviar para Sheets:", err);
+    setSyncStatus("⚠️ Modo Local (Sem rede)", "badge-red");
+  }
+}
+
+async function sincronizarComSheets(notificar = false) {
+  if (!SHEETS_API_URL) return;
+  setSyncStatus("🔄 Buscando Sheets...", "badge-amber");
+  try {
+    const resp = await fetch(SHEETS_API_URL + "?t=" + Date.now());
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    if (Array.isArray(data.materiais) && data.materiais.length > 0) {
+      materiais = agruparStands(data.materiais);
+    }
+    if (Array.isArray(data.alocacoes)) {
+      alocacoes = data.alocacoes;
+    }
+    if (Array.isArray(data.historico)) {
+      historico = data.historico;
+    }
+    salvarCacheLocal();
+    renderizarTudo();
+    setSyncStatus("☁️ Sheets Sincronizado", "badge-green");
+    if (notificar) mostrarToast("☁️ Dados sincronizados com a planilha Google Sheets!");
+  } catch (err) {
+    console.warn("Leitura direta do Sheets bloqueada ou offline, usando cache local:", err);
+    setSyncStatus("☁️ Conectado (Cache)", "badge-gold");
+    if (notificar) mostrarToast("ℹ️ Exibindo dados salvos localmente (verifique permissões do Web App).");
+  }
+}
 
 function salvarDados() {
-  localStorage.setItem('sgroup_v2_materiais', JSON.stringify(materiais));
-  localStorage.setItem('sgroup_v2_alocacoes', JSON.stringify(alocacoes));
-  localStorage.setItem('sgroup_v2_agendamentos', JSON.stringify(agendamentos));
-  localStorage.setItem('sgroup_v2_historico', JSON.stringify(historico));
+  salvarCacheLocal();
   renderizarTudo();
 }
 
-// =========================================================================
-// 3. UTILITÁRIOS DE INTERFACE E NAVEGAÇÃO
-// =========================================================================
 function mostrarToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
-  t.classList.remove('hidden');
+  t.style.display = 'block';
   clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+  window.toastTimer = setTimeout(() => t.style.display = 'none', 3200);
 }
 
-function switchTab(tab) {
-  document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
-  document.getElementById('view-' + tab).classList.remove('hidden');
-
-  // Atualiza Desktop Nav
-  document.querySelectorAll('.nav-tab').forEach(btn => {
-    if (btn.dataset.tab === tab) {
-      btn.className = 'nav-tab active px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-gold text-navy';
-    } else {
-      btn.className = 'nav-tab px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-white/10 text-slate-200 hover:bg-white/20';
-    }
-  });
-
-  // Atualiza Mobile Nav
-  document.querySelectorAll('.mob-tab').forEach(btn => {
-    if (btn.dataset.tab === tab) {
-      btn.className = 'mob-tab active flex-1 flex flex-col items-center gap-1 py-1 text-[11px] font-bold text-amber-600 dark:text-gold';
-    } else {
-      btn.className = 'mob-tab flex-1 flex flex-col items-center gap-1 py-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400';
-    }
-  });
+function switchTab(tab, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + tab).classList.add('active');
+  document.querySelectorAll('.nav-btn, .mob-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll(`.nav-btn[onclick*="${tab}"], .mob-btn[onclick*="${tab}"]`).forEach(b => b.classList.add('active'));
 }
 
 function getQtdEmUso(itemId) {
-  return alocacoes.filter(a => a.itemId === itemId).reduce((acc, a) => acc + a.qtd, 0);
+  return alocacoes.filter(a => String(a.itemId) === String(itemId)).reduce((acc, a) => acc + (Number(a.qtd) || 0), 0);
 }
 
 function agoraFormatado() {
   const d = new Date();
-  return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 }
 
-function hojeISO(diasAdd = 0) {
-  const d = new Date();
-  d.setDate(d.getDate() + diasAdd);
-  return d.toISOString().split('T')[0];
+function formatarDevolucaoBadge(devIso) {
+  if (!devIso) return '<span class="badge badge-gold">Sem data prevista</span>';
+  const alvo = new Date(devIso);
+  if (isNaN(alvo.getTime())) return `<span class="badge badge-gold">📅 ${devIso}</span>`;
+  const agora = new Date();
+  const diffHoras = (alvo - agora) / (1000 * 60 * 60);
+  const txtData = alvo.toLocaleDateString('pt-BR') + ' ' + alvo.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  if (diffHoras < 0) return `<span class="badge badge-red">⏰ Atrasado: ${txtData}</span>`;
+  if (diffHoras <= 24) return `<span class="badge badge-amber">⚡ Devolve em breve: ${txtData}</span>`;
+  return `<span class="badge badge-green">📅 Devolução: ${txtData}</span>`;
 }
 
-function formatarDataBR(isoDate) {
-  if (!isoDate) return 'Não definida';
-  const [y, m, d] = isoDate.split('-');
-  return `${d}/${m}/${y}`;
+function ehStandOuTenda(itemNome, cat) {
+  return /stand|tenda/i.test(itemNome) || /stands & tendas/i.test(cat || '');
 }
 
-function statusPrazoDevolucao(prevData, prevHora) {
-  if (!prevData) return { label: 'Sem data prevista', cls: 'bg-slate-500/15 text-slate-600 dark:text-slate-300', border: 'border-l-amber-500' };
-  const hoje = hojeISO(0);
-  const textoData = `${formatarDataBR(prevData)}${prevHora ? ' às ' + prevHora : ''}`;
-  if (prevData < hoje) {
-    return { label: `🚨 ATRASADO (Prev.: ${textoData})`, cls: 'bg-rose-500/20 text-rose-600 dark:text-rose-400', border: 'border-l-rose-500' };
-  }
-  if (prevData === hoje) {
-    return { label: `⏰ DEVOLVE HOJE (${textoData})`, cls: 'bg-amber-500/20 text-amber-700 dark:text-amber-300', border: 'border-l-amber-500' };
-  }
-  return { label: `📅 Devolução: ${textoData}`, cls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300', border: 'border-l-sky-500' };
-}
-
-function selecionarChip(inputId, valor) {
-  document.getElementById(inputId).value = valor;
-}
-
-// =========================================================================
-// 4. RENDERIZAÇÃO PRINCIPAL DO PAINEL, LISTAS E CATÁLOGO
-// =========================================================================
 function renderizarTudo() {
   let totalGeral = 0, totalDisp = 0, totalUso = 0, totalEsgotados = 0;
 
   materiais.forEach(m => {
     const emUso = getQtdEmUso(m.id);
-    const disp = Math.max(0, m.total - emUso);
-    totalGeral += m.total;
+    const disp = Math.max(0, (Number(m.total) || 0) - emUso);
+    totalGeral += Number(m.total) || 0;
     totalDisp += disp;
     totalUso += emUso;
     if (disp === 0) totalEsgotados++;
   });
 
-  // Atualiza KPIs
   document.getElementById('kpi-total').textContent = totalGeral;
   document.getElementById('kpi-disp').textContent = totalDisp;
   document.getElementById('kpi-uso').textContent = totalUso;
   document.getElementById('kpi-falta').textContent = totalEsgotados;
-  document.getElementById('badge-em-uso').textContent = `${totalUso} un. na rua`;
-  document.getElementById('badge-disponiveis').textContent = `${totalDisp} un. livres`;
-  document.getElementById('badge-catalogo').textContent = `${materiais.length} itens`;
+  document.getElementById('badge-em-uso').textContent = totalUso + ' un. na rua';
+  document.getElementById('badge-disponiveis').textContent = totalDisp + ' un. livres';
+  document.getElementById('badge-catalogo').textContent = materiais.length + ' itens';
 
-  // Renderiza Agendamentos Futuros (Via PDF)
-  const boxAgend = document.getElementById('box-agendamentos');
-  if (agendamentos.length === 0) {
-    boxAgend.classList.add('hidden');
+  // 1. Em Trabalho separando Stands & Tendas de Outros Materiais
+  const alocStands = alocacoes.filter(a => ehStandOuTenda(a.itemNome, a.cat));
+  const alocOutros = alocacoes.filter(a => !ehStandOuTenda(a.itemNome, a.cat));
+
+  const renderAlocCard = (a) => `
+    <div class="item-row" style="border-left: 4px solid var(--amber);">
+      <div class="item-info">
+        <div class="item-name">${a.itemNome} <span class="badge badge-amber">${a.qtd} un.</span></div>
+        <div class="item-meta">
+          👤 <b>${a.responsavel}</b> • 📍 ${a.local}<br>
+          🕒 Saída: ${a.data} ${a.obs ? '• 📝 ' + a.obs : ''}
+        </div>
+        <div style="margin-top:6px;">${formatarDevolucaoBadge(a.devolucaoPrevista)}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-green btn-sm" onclick="abrirModalDevolucao('${a.id}')">Devolver</button>
+      </div>
+    </div>
+  `;
+
+  let htmlEmTrabalho = '';
+  if (alocacoes.length === 0) {
+    htmlEmTrabalho = '<div class="empty-msg">Nenhum material na rua no momento. Tudo na sede! ✅</div>';
   } else {
-    boxAgend.classList.remove('hidden');
-    document.getElementById('badge-agendados').textContent = `${agendamentos.length} agendados`;
-    document.getElementById('lista-agendamentos').innerHTML = agendamentos.map(ag => `
-      <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border border-l-4 border-l-sky-500">
-        <div class="min-w-0 flex-1">
-          <div class="font-bold text-sm truncate">${ag.qtd}x ${ag.itemNome}</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-            👤 <strong>${ag.responsavel}</strong> • 📍 ${ag.local}<br>
-            📤 Retirada: <strong>${formatarDataBR(ag.dataRetirada)}</strong> | 📥 Devolução: <strong>${formatarDataBR(ag.dataDevolucao)}</strong>
-          </div>
-        </div>
-        <div class="flex flex-col gap-1.5 shrink-0">
-          <button onclick="efetivarAgendamento(${ag.id})" class="bg-gold hover:bg-gold-hover text-navy font-extrabold text-[11px] px-2.5 py-1.5 rounded-lg transition">
-            Liberar Saída
-          </button>
-          <button onclick="removerAgendamento(${ag.id})" class="text-[11px] font-bold text-rose-500 hover:underline">
-            Cancelar
-          </button>
-        </div>
-      </div>
-    `).join('');
+    htmlEmTrabalho += `<div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px;">⛺ STANDS & TENDAS (${alocStands.reduce((s,x)=>s+(Number(x.qtd)||0),0)} un.)</div>`;
+    htmlEmTrabalho += alocStands.length ? alocStands.map(renderAlocCard).join('') : '<div class="empty-msg" style="padding:10px;">Nenhum stand ou tenda em uso.</div>';
+    htmlEmTrabalho += `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin:14px 0 8px;">🧰 OUTROS MATERIAIS (${alocOutros.reduce((s,x)=>s+(Number(x.qtd)||0),0)} un.)</div>`;
+    htmlEmTrabalho += alocOutros.length ? alocOutros.map(renderAlocCard).join('') : '<div class="empty-msg" style="padding:10px;">Nenhum outro material em uso.</div>';
   }
-
-  // Renderiza Em Trabalho (Na Rua) com sinalização de Data de Devolução
-  const resumoUsoPorCat = {};
-  alocacoes.forEach(a => {
-    const mat = materiais.find(m => m.id === a.itemId);
-    const cat = mat ? mat.cat : 'Outros';
-    resumoUsoPorCat[cat] = (resumoUsoPorCat[cat] || 0) + a.qtd;
-  });
-  document.getElementById('resumo-categorias-uso').innerHTML = Object.entries(resumoUsoPorCat).map(([cat, qtd]) => `
-    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
-      ${cat}: <strong>${qtd}</strong>
-    </span>
-  `).join('');
-
-  const htmlEmTrabalho = alocacoes.length === 0
-    ? '<div class="text-center py-8 text-xs text-slate-400">Nenhum material na rua no momento. Tudo na sede! ✅</div>'
-    : alocacoes.map(a => {
-      const prazo = statusPrazoDevolucao(a.prevData, a.prevHora);
-      const mat = materiais.find(m => m.id === a.itemId);
-      const categoria = mat ? mat.cat : 'Material';
-      return `
-      <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border border-l-4 ${prazo.border}">
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-extrabold text-sm text-slate-900 dark:text-white">${a.itemNome}</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 dark:text-amber-300">${a.qtd} un.</span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${categoria}</span>
-          </div>
-          <div class="mt-1">
-            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-extrabold ${prazo.cls}">${prazo.label}</span>
-          </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-            👤 <strong class="text-slate-700 dark:text-slate-200">${a.responsavel}</strong> • 📍 ${a.local}<br>
-            🕒 Saída: ${a.data} ${a.obs ? `• 📝 ${a.obs}` : ''}
-          </div>
-        </div>
-        <button onclick="abrirModalDevolucao(${a.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-lg shrink-0 shadow-sm transition active:scale-95">
-          Devolver
-        </button>
-      </div>
-    `}).join('');
 
   document.getElementById('lista-em-trabalho').innerHTML = htmlEmTrabalho;
   document.getElementById('lista-devolucoes-rapidas').innerHTML = htmlEmTrabalho;
 
-  // Renderiza Disponíveis na Sede
-  const itensComSaldo = materiais.filter(m => (m.total - getQtdEmUso(m.id)) > 0);
-  const resumoDispPorCat = {};
-  itensComSaldo.forEach(m => {
-    const disp = m.total - getQtdEmUso(m.id);
-    resumoDispPorCat[m.cat] = (resumoDispPorCat[m.cat] || 0) + disp;
-  });
-  document.getElementById('resumo-categorias-disp').innerHTML = Object.entries(resumoDispPorCat).map(([cat, qtd]) => `
-    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-      ${cat}: <strong>${qtd}</strong>
-    </span>
-  `).join('');
+  // 2. Disponíveis separando Stands & Tendas de Outros Materiais
+  const itensComSaldo = materiais.filter(m => ((Number(m.total) || 0) - getQtdEmUso(m.id)) > 0);
+  const dispStands = itensComSaldo.filter(m => ehStandOuTenda(m.nome, m.cat));
+  const dispOutros = itensComSaldo.filter(m => !ehStandOuTenda(m.nome, m.cat));
 
-  document.getElementById('lista-disponiveis').innerHTML = itensComSaldo.length === 0
-    ? '<div class="text-center py-8 text-xs text-slate-400">⚠️ Todos os materiais estão em trabalho externo!</div>'
-    : itensComSaldo.map(m => {
-        const disp = m.total - getQtdEmUso(m.id);
-        return `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border">
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-extrabold text-sm text-slate-900 dark:text-white">${m.nome}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${m.cat}</span>
-              </div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">${m.obs}</div>
-            </div>
-            <div class="flex flex-col items-end gap-1.5 shrink-0">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${disp}/${m.total} disp.</span>
-              <button onclick="irParaSaida(${m.id})" class="bg-gold hover:bg-gold-hover text-navy font-extrabold text-xs px-3 py-1.5 rounded-lg transition active:scale-95">
-                Retirar
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
+  const renderDispCard = (m) => {
+    const disp = (Number(m.total) || 0) - getQtdEmUso(m.id);
+    return `
+      <div class="item-row">
+        <div class="item-info">
+          <div class="item-name">${m.nome}</div>
+          <div class="item-meta">${m.cat} • ${m.obs}</div>
+        </div>
+        <div class="item-actions">
+          <span class="badge badge-green">${disp} / ${m.total} disp.</span>
+          <button class="btn btn-gold btn-sm" onclick="irParaSaida('${m.id}')">Retirar</button>
+        </div>
+      </div>
+    `;
+  };
 
-  // Atualiza Select de Saída
+  let htmlDisponiveis = '';
+  if (itensComSaldo.length === 0) {
+    htmlDisponiveis = '<div class="empty-msg">⚠️ Todos os materiais estão em uso externo!</div>';
+  } else {
+    const qtdStandsDisp = dispStands.reduce((s, m) => s + ((Number(m.total) || 0) - getQtdEmUso(m.id)), 0);
+    const qtdOutrosDisp = dispOutros.reduce((s, m) => s + ((Number(m.total) || 0) - getQtdEmUso(m.id)), 0);
+    htmlDisponiveis += `<div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px;">⛺ STANDS & TENDAS (${qtdStandsDisp} un. livres)</div>`;
+    htmlDisponiveis += dispStands.length ? dispStands.map(renderDispCard).join('') : '<div class="empty-msg" style="padding:10px;">Sem stands ou tendas disponíveis.</div>';
+    htmlDisponiveis += `<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin:14px 0 8px;">🧰 OUTROS MATERIAIS (${qtdOutrosDisp} un. livres)</div>`;
+    htmlDisponiveis += dispOutros.length ? dispOutros.map(renderDispCard).join('') : '<div class="empty-msg" style="padding:10px;">Sem outros materiais disponíveis.</div>';
+  }
+  document.getElementById('lista-disponiveis').innerHTML = htmlDisponiveis;
+
+  // 3. Select de Saída
   const selectSaida = document.getElementById('saida-item');
   const valorAtual = selectSaida.value;
   selectSaida.innerHTML = itensComSaldo.length === 0
     ? '<option value="">Nenhum item disponível no estoque</option>'
     : itensComSaldo.map(m => {
-        const disp = m.total - getQtdEmUso(m.id);
+        const disp = (Number(m.total) || 0) - getQtdEmUso(m.id);
         return `<option value="${m.id}">${m.nome} (${disp} disp.)</option>`;
       }).join('');
-  if (valorAtual && itensComSaldo.some(m => m.id == valorAtual)) selectSaida.value = valorAtual;
+  if (valorAtual && itensComSaldo.some(m => String(m.id) === String(valorAtual))) selectSaida.value = valorAtual;
   atualizarMaxSaida();
 
-  // Renderiza Catálogo Completo
+  // 4. Catálogo Completo (Estoque)
   const busca = document.getElementById('busca-estoque').value.toLowerCase();
   const filtro = document.getElementById('filtro-status').value;
 
   const filtrados = materiais.filter(m => {
     const emUso = getQtdEmUso(m.id);
-    const disp = m.total - emUso;
+    const disp = (Number(m.total) || 0) - emUso;
     const matchTexto = m.nome.toLowerCase().includes(busca) || m.cat.toLowerCase().includes(busca) || m.obs.toLowerCase().includes(busca);
     if (!matchTexto) return false;
     if (filtro === 'disponivel') return disp > 0;
@@ -740,65 +846,62 @@ function renderizarTudo() {
   });
 
   document.getElementById('lista-catalogo').innerHTML = filtrados.length === 0
-    ? '<div class="text-center py-8 text-xs text-slate-400">Nenhum material encontrado com esse filtro.</div>'
+    ? '<div class="empty-msg">Nenhum material encontrado com esse filtro.</div>'
     : filtrados.map(m => {
         const emUso = getQtdEmUso(m.id);
-        const disp = m.total - emUso;
-        const badgeStyle = disp === 0
-          ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
-          : (emUso > 0 ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400');
+        const disp = (Number(m.total) || 0) - emUso;
+        const badgeClass = disp === 0 ? 'badge-red' : (emUso > 0 ? 'badge-amber' : 'badge-green');
         const statusTxt = disp === 0 ? '0 na sede (Em rua)' : `${disp} disp. | ${emUso} em rua`;
-
         return `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border">
-            <div class="min-w-0 flex-1">
-              <div class="font-bold text-sm">${m.nome}</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                <span class="font-semibold text-slate-700 dark:text-slate-300">${m.cat}</span> • Patrimônio: ${m.total} un.<br>
-                ${m.obs}
-              </div>
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-name">${m.nome}</div>
+              <div class="item-meta"><b>${m.cat}</b> • Total: ${m.total} un.<br>${m.obs}</div>
             </div>
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200 dark:border-navy-border">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeStyle}">${statusTxt}</span>
-              <div class="flex gap-1.5">
-                ${disp > 0 ? `<button onclick="irParaSaida(${m.id})" class="bg-gold hover:bg-gold-hover text-navy font-extrabold text-xs px-3 py-1.5 rounded-lg transition">Saída</button>` : ''}
-                <button onclick="abrirModalEditar(${m.id})" class="bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border hover:border-gold text-xs font-bold px-3 py-1.5 rounded-lg transition">Editar</button>
+            <div class="item-actions">
+              <span class="badge ${badgeClass}">${statusTxt}</span>
+              <div style="display:flex; gap:6px;">
+                ${disp > 0 ? `<button class="btn btn-gold btn-sm" onclick="irParaSaida('${m.id}')">Saída</button>` : ''}
+                <button class="btn btn-outline btn-sm" onclick="abrirModalEditar('${m.id}')">Editar</button>
               </div>
             </div>
           </div>
         `;
       }).join('');
 
-  // Renderiza Histórico
+  // 5. Histórico
   document.getElementById('lista-historico').innerHTML = historico.length === 0
-    ? '<div class="text-center py-8 text-xs text-slate-400">Nenhuma movimentação registrada ainda.</div>'
+    ? '<div class="empty-msg">Nenhuma movimentação registrada ainda.</div>'
     : historico.map(h => `
-      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border border-l-4 ${h.tipo === 'SAÍDA' ? 'border-l-amber-500' : 'border-l-emerald-500'}">
-        <div class="flex items-center gap-2 font-bold text-sm">
-          <span class="px-2 py-0.5 rounded-full text-[11px] ${h.tipo === 'SAÍDA' ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'}">${h.tipo}</span>
-          <span>${h.qtd}x ${h.itemNome}</span>
-        </div>
-        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          👤 <strong>${h.responsavel}</strong> • 📍 ${h.local} • 🕒 ${h.data}
-          ${h.obs ? `<br>📝 Estado/Obs: ${h.obs}` : ''}
+      <div class="item-row" style="border-left: 4px solid ${h.tipo === 'SAÍDA' ? 'var(--amber)' : 'var(--green)'};">
+        <div class="item-info">
+          <div class="item-name">
+            <span class="badge ${h.tipo === 'SAÍDA' ? 'badge-amber' : 'badge-green'}">${h.tipo}</span>
+            ${h.qtd}x ${h.itemNome}
+          </div>
+          <div class="item-meta">
+            👤 <b>${h.responsavel}</b> • 📍 ${h.local} • 🕒 ${h.data}
+            ${h.obs ? `<br>📝 ${h.obs}` : ''}
+          </div>
         </div>
       </div>
     `).join('');
 }
 
-// =========================================================================
-// 5. OPERAÇÕES DE SAÍDA, DEVOLUÇÃO E CADASTRO
-// =========================================================================
 function atualizarMaxSaida() {
-  const id = parseInt(document.getElementById('saida-item').value);
-  const item = materiais.find(m => m.id === id);
+  const id = document.getElementById('saida-item').value;
+  const item = materiais.find(m => String(m.id) === String(id));
   const qtdInput = document.getElementById('saida-qtd');
   const info = document.getElementById('saida-max-info');
   if (!item) { info.textContent = ''; return; }
-  const disp = item.total - getQtdEmUso(item.id);
+  const disp = Math.max(0, (Number(item.total) || 0) - getQtdEmUso(item.id));
   qtdInput.max = disp;
-  if (parseInt(qtdInput.value) > disp) qtdInput.value = disp;
+  if (parseInt(qtdInput.value) > disp) qtdInput.value = Math.max(1, disp);
   info.textContent = `(Máx: ${disp} un.)`;
+}
+
+function selecionarChip(inputId, valor) {
+  document.getElementById(inputId).value = valor;
 }
 
 function irParaSaida(itemId) {
@@ -807,74 +910,78 @@ function irParaSaida(itemId) {
   atualizarMaxSaida();
 }
 
+function abrirModalSaida() {
+  switchTab('movimentar');
+}
+
 function registrarSaida(e) {
   e.preventDefault();
-  const itemId = parseInt(document.getElementById('saida-item').value);
+  const itemId = document.getElementById('saida-item').value;
   const qtd = parseInt(document.getElementById('saida-qtd').value);
   const resp = document.getElementById('saida-resp').value.trim();
   const local = document.getElementById('saida-local').value.trim();
-  const prevData = document.getElementById('saida-prev-data').value;
-  const prevHora = document.getElementById('saida-prev-hora').value;
   const obs = document.getElementById('saida-obs').value.trim();
+  const devolucaoPrevista = document.getElementById('saida-devolucao').value;
 
-  const item = materiais.find(m => m.id === itemId);
+  const item = materiais.find(m => String(m.id) === String(itemId));
   if (!item) return;
-  const disp = item.total - getQtdEmUso(itemId);
+  const disp = (Number(item.total) || 0) - getQtdEmUso(item.id);
   if (qtd <= 0 || qtd > disp) {
     mostrarToast('⚠️ Quantidade indisponível no estoque!');
     return;
   }
 
   const dataHora = agoraFormatado();
-  alocacoes.unshift({
+  const novaAloc = {
     id: Date.now(),
     itemId: item.id,
     itemNome: item.nome,
+    cat: item.cat,
     qtd,
     responsavel: resp,
     local,
-    prevData,
-    prevHora,
     obs,
+    devolucaoPrevista,
     data: dataHora
-  });
+  };
 
+  alocacoes.unshift(novaAloc);
   historico.unshift({
     tipo: 'SAÍDA',
     itemNome: item.nome,
     qtd,
     responsavel: resp,
     local,
-    obs: `Prev. Devolução: ${formatarDataBR(prevData)} ${prevHora}${obs ? ' | ' + obs : ''}`,
+    obs,
     data: dataHora
   });
 
   document.getElementById('saida-qtd').value = 1;
   document.getElementById('saida-obs').value = '';
+  document.getElementById('saida-devolucao').value = '';
   salvarDados();
-  mostrarToast(`✅ Saída registrada: ${qtd}x ${item.nome} (Devolução: ${formatarDataBR(prevData)})`);
+  enviarParaSheets({ acao: 'SAIDA', ...novaAloc });
+  mostrarToast(`✅ Saída registrada: ${qtd}x ${item.nome} com ${resp}`);
   switchTab('painel');
 }
 
 function abrirModalDevolucao(alocId) {
-  const aloc = alocacoes.find(a => a.id === alocId);
+  const aloc = alocacoes.find(a => String(a.id) === String(alocId));
   if (!aloc) return;
   document.getElementById('dev-aloc-id').value = aloc.id;
-  document.getElementById('dev-descricao').innerHTML = `Material: <strong>${aloc.itemNome}</strong><br>Responsável: <strong>${aloc.responsavel}</strong> (${aloc.local})`;
+  document.getElementById('dev-descricao').innerHTML = `Material: <b>${aloc.itemNome}</b><br>Responsável: <b>${aloc.responsavel}</b> (${aloc.local})`;
   const qtdInput = document.getElementById('dev-qtd');
   qtdInput.max = aloc.qtd;
   qtdInput.value = aloc.qtd;
-  const modal = document.getElementById('modal-devolucao');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  document.getElementById('modal-devolucao').classList.add('open');
 }
 
 function confirmarDevolucao() {
-  const alocId = parseInt(document.getElementById('dev-aloc-id').value);
+  const alocId = document.getElementById('dev-aloc-id').value;
   const qtdDev = parseInt(document.getElementById('dev-qtd').value);
   const estado = document.getElementById('dev-estado').value;
 
-  const idx = alocacoes.findIndex(a => a.id === alocId);
+  const idx = alocacoes.findIndex(a => String(a.id) === String(alocId));
   if (idx === -1) return;
   const aloc = alocacoes[idx];
 
@@ -883,6 +990,7 @@ function confirmarDevolucao() {
     return;
   }
 
+  const dataHora = agoraFormatado();
   historico.unshift({
     tipo: 'ENTRADA',
     itemNome: aloc.itemNome,
@@ -890,7 +998,7 @@ function confirmarDevolucao() {
     responsavel: aloc.responsavel,
     local: aloc.local,
     obs: estado,
-    data: agoraFormatado()
+    data: dataHora
   });
 
   if (qtdDev === aloc.qtd) {
@@ -901,6 +1009,17 @@ function confirmarDevolucao() {
 
   fecharModal('modal-devolucao');
   salvarDados();
+  enviarParaSheets({
+    acao: 'DEVOLUCAO',
+    alocId: aloc.id,
+    itemId: aloc.itemId,
+    itemNome: aloc.itemNome,
+    qtdDev,
+    responsavel: aloc.responsavel,
+    local: aloc.local,
+    estado,
+    data: dataHora
+  });
   mostrarToast(`📥 Devolução confirmada: ${qtdDev}x ${aloc.itemNome}`);
 }
 
@@ -911,35 +1030,28 @@ function cadastrarMaterial(e) {
   const total = parseInt(document.getElementById('novo-qtd').value);
   const obs = document.getElementById('novo-obs').value.trim() || 'Em bom estado de conservação';
 
-  materiais.unshift({
-    id: Date.now(),
-    nome,
-    cat,
-    total,
-    obs
-  });
-
+  const novoItem = { id: Date.now(), nome, cat, total, obs };
+  materiais.unshift(novoItem);
   e.target.reset();
   document.getElementById('novo-qtd').value = 1;
   salvarDados();
+  enviarParaSheets({ acao: 'NOVO_ITEM', ...novoItem });
   mostrarToast(`📦 "${nome}" adicionado ao inventário!`);
 }
 
 function abrirModalEditar(id) {
-  const m = materiais.find(x => x.id === id);
+  const m = materiais.find(x => String(x.id) === String(id));
   if (!m) return;
   document.getElementById('edit-id').value = m.id;
   document.getElementById('edit-nome').value = m.nome;
   document.getElementById('edit-total').value = m.total;
   document.getElementById('edit-obs').value = m.obs;
-  const modal = document.getElementById('modal-editar');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  document.getElementById('modal-editar').classList.add('open');
 }
 
 function salvarEdicao() {
-  const id = parseInt(document.getElementById('edit-id').value);
-  const m = materiais.find(x => x.id === id);
+  const id = document.getElementById('edit-id').value;
+  const m = materiais.find(x => String(x.id) === String(id));
   if (!m) return;
   const emUso = getQtdEmUso(id);
   const novoTotal = parseInt(document.getElementById('edit-total').value);
@@ -956,57 +1068,105 @@ function salvarEdicao() {
 }
 
 function excluirMaterial() {
-  const id = parseInt(document.getElementById('edit-id').value);
+  const id = document.getElementById('edit-id').value;
   if (getQtdEmUso(id) > 0) {
     mostrarToast('⚠️ Devolva as unidades em rua antes de excluir este item.');
     return;
   }
-  materiais = materiais.filter(m => m.id !== id);
+  materiais = materiais.filter(m => String(m.id) !== String(id));
   fecharModal('modal-editar');
   salvarDados();
   mostrarToast('🗑️ Material removido do inventário.');
 }
 
 function fecharModal(id) {
-  const modal = document.getElementById(id);
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
+  document.getElementById(id).classList.remove('open');
 }
 
-function abrirModalConfirmacao(acao) {
-  const modal = document.getElementById('modal-confirm');
-  const titulo = document.getElementById('confirm-titulo');
-  const texto = document.getElementById('confirm-texto');
-  const btnOk = document.getElementById('confirm-btn-ok');
+function restaurarPadrao() {
+  if (!confirm('Restaurar a lista oficial do PDF (8 stands agrupados + demais itens) e zerar alocações atuais?')) return;
+  materiais = JSON.parse(JSON.stringify(INVENTARIO_OFICIAL));
+  alocacoes = [];
+  salvarDados();
+  mostrarToast('🔄 Inventário oficial SGroup restaurado!');
+}
 
-  if (acao === 'restaurar') {
-    titulo.textContent = 'Restaurar Inventário Oficial';
-    texto.textContent = 'Isso vai restaurar os 24 itens originais da SGroup Nacional e zerar as saídas atuais. Deseja continuar?';
-    btnOk.onclick = () => {
-      materiais = JSON.parse(JSON.stringify(INVENTARIO_OFICIAL));
-      alocacoes = [];
-      fecharModal('modal-confirm');
-      salvarDados();
-      mostrarToast('🔄 Inventário oficial SGroup restaurado!');
-    };
-  } else if (acao === 'limpar_historico') {
-    titulo.textContent = 'Limpar Histórico';
-    texto.textContent = 'Deseja apagar todo o log de entradas e saídas registradas?';
-    btnOk.onclick = () => {
-      historico = [];
-      fecharModal('modal-confirm');
-      salvarDados();
-      mostrarToast('🧹 Histórico limpo.');
-    };
+function limparHistorico() {
+  if (!confirm('Deseja limpar todo o histórico de movimentações?')) return;
+  historico = [];
+  salvarDados();
+  mostrarToast('🧹 Histórico limpo.');
+}
+
+async function processarPDF(event) {
+  const file = event.target.files[0];
+  if (!file || !window.pdfjsLib) return;
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const box = document.getElementById('pdf-resultado');
+  box.innerHTML = '<div class="empty-msg">Lendo PDF...</div>';
+  try {
+    const buf = await file.arrayBuffer();
+    const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+    let texto = '';
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      texto += content.items.map(i => i.str).join(' ') + '\n';
+    }
+    const encontrados = materiais.filter(m => {
+      const chave = m.nome.split('(')[0].split('-')[0].trim().toLowerCase();
+      return chave.length > 5 && texto.toLowerCase().includes(chave);
+    });
+    if (!encontrados.length) {
+      box.innerHTML = `<div class="empty-msg">Texto lido (${texto.length} caracteres). Nenhum item correspondente encontrado automaticamente; você pode selecionar o item manualmente acima.</div>`;
+      return;
+    }
+    box.innerHTML = `<div style="font-size:12px;font-weight:700;margin-bottom:8px;">Itens identificados no PDF:</div>` + encontrados.map(item => `
+      <div class="item-row" style="margin-bottom:8px;">
+        <div class="item-info">
+          <div class="item-name">${item.nome}</div>
+          <div class="item-meta">Disponível na sede: ${Math.max(0, (Number(item.total)||0) - getQtdEmUso(item.id))} un.</div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="agendarItemDoPDF('${item.id}')">Agendar Saída</button>
+      </div>
+    `).join('');
+  } catch (err) {
+    box.innerHTML = '<div class="empty-msg">Não foi possível ler o PDF selecionado.</div>';
   }
-
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
 }
 
-// =========================================================================
-// 6. EXPORTAÇÃO E COMPARTILHAMENTO (WHATSAPP / CSV)
-// =========================================================================
+function agendarItemDoPDF(itemId) {
+  const resp = document.getElementById('saida-resp').value.trim() || 'Equipe de Ações';
+  const local = document.getElementById('saida-local').value.trim() || 'Ação via PDF';
+  const devPrev = document.getElementById('saida-devolucao').value || '';
+  const item = materiais.find(m => String(m.id) === String(itemId));
+  if (!item) return;
+  const disp = (Number(item.total) || 0) - getQtdEmUso(item.id);
+  if (disp <= 0) {
+    mostrarToast('⚠️ Sem saldo disponível para este item.');
+    return;
+  }
+  const dataHora = agoraFormatado();
+  const novaAloc = {
+    id: Date.now(),
+    itemId: item.id,
+    itemNome: item.nome,
+    cat: item.cat,
+    qtd: 1,
+    responsavel: resp,
+    local,
+    obs: 'Agendado via PDF',
+    devolucaoPrevista: devPrev,
+    data: dataHora
+  };
+  alocacoes.unshift(novaAloc);
+  historico.unshift({ tipo: 'SAÍDA', itemNome: item.nome, qtd: 1, responsavel: resp, local, obs: 'Agendado via PDF', data: dataHora });
+  salvarDados();
+  enviarParaSheets({ acao: 'SAIDA', ...novaAloc });
+  mostrarToast(`📅 Agendado: 1x ${item.nome}`);
+  switchTab('painel');
+}
+
 function copiarResumoWhatsApp() {
   let txt = `*📊 STATUS DE MATERIAIS - SGROUP NACIONAL*\n_${agoraFormatado()}_\n\n`;
   txt += `*🚧 EM TRABALHO (NA RUA):*\n`;
@@ -1014,43 +1174,27 @@ function copiarResumoWhatsApp() {
     txt += `• Nenhum material em campo no momento.\n`;
   } else {
     alocacoes.forEach(a => {
-      const devTxt = a.prevData ? ` | 📥 Prev. Devolução: ${formatarDataBR(a.prevData)} ${a.prevHora || ''}` : '';
-      txt += `• *${a.qtd}x ${a.itemNome}*\n  👤 Resp.: ${a.responsavel} | 📍 ${a.local}${devTxt}\n`;
-    });
-  }
-  if (agendamentos.length > 0) {
-    txt += `\n*📅 AGENDADOS (VIA PDF):*\n`;
-    agendamentos.forEach(ag => {
-      txt += `• *${ag.qtd}x ${ag.itemNome}* (${formatarDataBR(ag.dataRetirada)} até ${formatarDataBR(ag.dataDevolucao)})\n`;
+      txt += `• *${a.qtd}x ${a.itemNome}*\n  👤 Resp.: ${a.responsavel} | 📍 ${a.local}${a.devolucaoPrevista ? ` | 📅 Dev.: ${a.devolucaoPrevista}` : ''}\n`;
     });
   }
   txt += `\n*✅ DISPONÍVEIS NA SEDE:*\n`;
   materiais.forEach(m => {
-    const disp = m.total - getQtdEmUso(m.id);
+    const disp = (Number(m.total) || 0) - getQtdEmUso(m.id);
     if (disp > 0) txt += `• ${disp}/${m.total} un. - ${m.nome}\n`;
   });
 
-  // Fallback compatível com iFrame via execCommand('copy')
-  const area = document.createElement('textarea');
-  area.value = txt;
-  area.style.position = 'fixed';
-  area.style.opacity = '0';
-  document.body.appendChild(area);
-  area.select();
-  try {
-    document.execCommand('copy');
-    mostrarToast('📲 Resumo copiado! Cole direto no WhatsApp da equipe.');
-  } catch (err) {
-    mostrarToast('⚠️ Não foi possível copiar automaticamente.');
-  }
-  document.body.removeChild(area);
+  navigator.clipboard.writeText(txt).then(() => {
+    mostrarToast('📲 Resumo copiado! Cole direto no WhatsApp.');
+  }).catch(() => {
+    alert(txt);
+  });
 }
 
 function exportarCSV() {
   let csv = "Item;Categoria;Total;Disponivel Sede;Em Trabalho;Observacoes\n";
   materiais.forEach(m => {
     const uso = getQtdEmUso(m.id);
-    const disp = m.total - uso;
+    const disp = (Number(m.total) || 0) - uso;
     csv += `"${m.nome}";"${m.cat}";${m.total};${disp};${uso};"${m.obs}"\n`;
   });
   const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
@@ -1061,218 +1205,8 @@ function exportarCSV() {
   mostrarToast('📥 Planilha CSV baixada!');
 }
 
-// =========================================================================
-// 7. LEITOR DE PDF E AGENDAMENTO DE RETIRADA / DEVOLUÇÃO
-// =========================================================================
-function abrirModalPdf() {
-  document.getElementById('pdf-data-ret').value = hojeISO(0);
-  document.getElementById('pdf-data-dev').value = hojeISO(1);
-  document.getElementById('pdf-preview-box').classList.add('hidden');
-  document.getElementById('pdf-status').classList.add('hidden');
-  document.getElementById('pdf-file-input').value = '';
-  const modal = document.getElementById('modal-pdf');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-}
-
-async function processarArquivoPDF(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const statusEl = document.getElementById('pdf-status');
-  statusEl.classList.remove('hidden');
-  statusEl.textContent = '⏳ Lendo páginas e identificando materiais e datas do PDF...';
-
-  try {
-    const arrayBuffer = await file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-    let textoCompleto = '';
-
-    for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-      const strings = content.items.map(item => item.str);
-      textoCompleto += ' ' + strings.join(' ');
-    }
-
-    // Extrai datas no formato DD/MM/AAAA presentes no PDF
-    const datasEncontradas = textoCompleto.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g) || [];
-    if (datasEncontradas.length >= 1) {
-      const [d1, m1, y1] = datasEncontradas[0].split('/');
-      document.getElementById('pdf-data-ret').value = `${y1}-${m1}-${d1}`;
-      const ultimaData = datasEncontradas[datasEncontradas.length - 1];
-      const [d2, m2, y2] = ultimaData.split('/');
-      document.getElementById('pdf-data-dev').value = `${y2}-${m2}-${d2}`;
-    }
-
-    // Faz o cruzamento inteligente entre o texto do PDF e os materiais cadastrados
-    const textoNorm = textoCompleto.toLowerCase();
-    itensExtraidosPDF = [];
-
-    materiais.forEach(m => {
-      // Gera palavras-chave principais do item
-      const palavrasChave = m.nome.toLowerCase()
-        .replace(/[^\w\sáéíóúãõâêôç+-]/g, ' ')
-        .split(/\s+/)
-        .filter(p => p.length > 3 && !['para', 'com', 'unidade', 'unid', 'cabo'].includes(p));
-
-      const encontrou = palavrasChave.length > 0 && palavrasChave.every(p => textoNorm.includes(p));
-      if (encontrou) {
-        // Tenta detectar quantidade próxima no texto (ex: "5 un", "6 un")
-        let qtdDetectada = 1;
-        const regexQtd = new RegExp(`(\\d+)\\s*un`, 'i');
-        const trechoIdx = textoNorm.indexOf(palavrasChave[0]);
-        if (trechoIdx !== -1) {
-          const trecho = textoNorm.slice(trechoIdx, trechoIdx + 120);
-          const matchQtd = trecho.match(regexQtd);
-          if (matchQtd) qtdDetectada = Math.min(m.total, Math.max(1, parseInt(matchQtd[1])));
-        }
-
-        itensExtraidosPDF.push({
-          selecionado: true,
-          itemId: m.id,
-          itemNome: m.nome,
-          qtd: qtdDetectada,
-          max: m.total
-        });
-      }
-    });
-
-    statusEl.classList.add('hidden');
-    document.getElementById('pdf-preview-box').classList.remove('hidden');
-    document.getElementById('pdf-qtd-encontrada').textContent = `${itensExtraidosPDF.length} itens encontrados`;
-
-    if (itensExtraidosPDF.length === 0) {
-      document.getElementById('pdf-itens-lista').innerHTML = '<div class="text-xs text-slate-400 p-3">Nenhum item correspondente encontrado neste PDF.</div>';
-    } else {
-      document.getElementById('pdf-itens-lista').innerHTML = itensExtraidosPDF.map((it, idx) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-navy-input border border-slate-200 dark:border-navy-border text-xs">
-          <label class="flex items-center gap-2 font-bold cursor-pointer flex-1">
-            <input type="checkbox" checked onchange="itensExtraidosPDF[${idx}].selecionado = this.checked" class="w-4 h-4 accent-amber-500">
-            <span>${it.itemNome}</span>
-          </label>
-          <div class="flex items-center gap-1">
-            <span class="text-slate-400">Qtd:</span>
-            <input type="number" min="1" max="${it.max}" value="${it.qtd}" onchange="itensExtraidosPDF[${idx}].qtd = parseInt(this.value) || 1" class="w-14 p-1.5 rounded-lg bg-white dark:bg-navy-card border border-slate-200 dark:border-navy-border text-center font-bold">
-          </div>
-        </div>
-      `).join('');
-    }
-  } catch (err) {
-    statusEl.textContent = '⚠️ Erro ao ler o PDF. Verifique se o arquivo é válido.';
-  }
-}
-
-function confirmarAgendamentoPDF(modo) {
-  const selecionados = itensExtraidosPDF.filter(i => i.selecionado);
-  if (selecionados.length === 0) {
-    mostrarToast('⚠️ Selecione pelo menos 1 item da lista do PDF.');
-    return;
-  }
-
-  const resp = document.getElementById('pdf-resp').value.trim() || 'Equipe de Ações';
-  const dataRet = document.getElementById('pdf-data-ret').value || hojeISO(0);
-  const dataDev = document.getElementById('pdf-data-dev').value || hojeISO(1);
-
-  selecionados.forEach(it => {
-    if (modo === 'agendar') {
-      agendamentos.unshift({
-        id: Date.now() + Math.random(),
-        itemId: it.itemId,
-        itemNome: it.itemNome,
-        qtd: it.qtd,
-        responsavel: resp,
-        local: 'Ação Programada (PDF)',
-        dataRetirada: dataRet,
-        dataDevolucao: dataDev
-      });
-    } else {
-      const m = materiais.find(x => x.id === it.itemId);
-      const disp = m ? (m.total - getQtdEmUso(m.id)) : 0;
-      const qtdReal = Math.min(it.qtd, disp);
-      if (qtdReal > 0) {
-        alocacoes.unshift({
-          id: Date.now() + Math.random(),
-          itemId: it.itemId,
-          itemNome: it.itemNome,
-          qtd: qtdReal,
-          responsavel: resp,
-          local: 'Ação via PDF',
-          prevData: dataDev,
-          prevHora: '18:00',
-          obs: 'Importado via PDF',
-          data: agoraFormatado()
-        });
-        historico.unshift({
-          tipo: 'SAÍDA',
-          itemNome: it.itemNome,
-          qtd: qtdReal,
-          responsavel: resp,
-          local: 'Ação via PDF',
-          obs: `Prev. Devolução: ${formatarDataBR(dataDev)}`,
-          data: agoraFormatado()
-        });
-      }
-    }
-  });
-
-  fecharModal('modal-pdf');
-  salvarDados();
-  mostrarToast(modo === 'agendar'
-    ? `📅 ${selecionados.length} itens agendados (Retirada: ${formatarDataBR(dataRet)} | Devolução: ${formatarDataBR(dataDev)})`
-    : `⚡ Saída registrada com devolução prevista para ${formatarDataBR(dataDev)}!`
-  );
-}
-
-function efetivarAgendamento(agId) {
-  const idx = agendamentos.findIndex(a => a.id === agId);
-  if (idx === -1) return;
-  const ag = agendamentos[idx];
-  const m = materiais.find(x => x.id === ag.itemId);
-  const disp = m ? (m.total - getQtdEmUso(m.id)) : 0;
-
-  if (disp < ag.qtd) {
-    mostrarToast(`⚠️ Saldo insuficiente na sede (${disp} disp.) para liberar ${ag.qtd}x ${ag.itemNome}.`);
-    return;
-  }
-
-  alocacoes.unshift({
-    id: Date.now(),
-    itemId: ag.itemId,
-    itemNome: ag.itemNome,
-    qtd: ag.qtd,
-    responsavel: ag.responsavel,
-    local: ag.local,
-    prevData: ag.dataDevolucao,
-    prevHora: '18:00',
-    obs: 'Agendamento liberado',
-    data: agoraFormatado()
-  });
-
-  historico.unshift({
-    tipo: 'SAÍDA',
-    itemNome: ag.itemNome,
-    qtd: ag.qtd,
-    responsavel: ag.responsavel,
-    local: ag.local,
-    obs: `Prev. Devolução: ${formatarDataBR(ag.dataDevolucao)}`,
-    data: agoraFormatado()
-  });
-
-  agendamentos.splice(idx, 1);
-  salvarDados();
-  mostrarToast(`✅ Saída liberada: ${ag.qtd}x ${ag.itemNome}`);
-}
-
-function removerAgendamento(agId) {
-  agendamentos = agendamentos.filter(a => a.id !== agId);
-  salvarDados();
-  mostrarToast('🗑️ Agendamento cancelado.');
-}
-
-// Inicialização
-document.getElementById('saida-prev-data').value = hojeISO(1);
 renderizarTudo();
+sincronizarComSheets(false);
 </script>
 </body>
 </html>
