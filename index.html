@@ -658,6 +658,24 @@ async function enviarParaSheets(payload) {
   }
 }
 
+function deduplicarMateriais(lista) {
+  const mapa = new Map();
+  (lista || []).forEach(item => {
+    const nomeLimpo = String(item.nome || '').trim();
+    if (!nomeLimpo || /^total geral$/i.test(nomeLimpo)) return;
+    const chave = nomeLimpo.toLowerCase();
+    if (!mapa.has(chave)) {
+      mapa.set(chave, {
+        ...item,
+        id: String(item.id),
+        nome: nomeLimpo,
+        total: Number(item.total) || 0
+      });
+    }
+  });
+  return Array.from(mapa.values());
+}
+
 async function sincronizarComSheets(notificar = false) {
   if (!SHEETS_API_URL) return;
   setSyncStatus("🔄 Buscando Sheets...", "badge-amber");
@@ -666,13 +684,25 @@ async function sincronizarComSheets(notificar = false) {
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const data = await resp.json();
     if (Array.isArray(data.materiais) && data.materiais.length > 0) {
-      materiais = agruparStands(data.materiais);
+      materiais = agruparStands(deduplicarMateriais(data.materiais));
     }
     if (Array.isArray(data.alocacoes)) {
-      alocacoes = data.alocacoes;
+      const seenAloc = new Set();
+      alocacoes = data.alocacoes.filter(a => {
+        const key = String(a.id || `${a.itemId}-${a.responsavel}-${a.data}-${a.qtd}`);
+        if (seenAloc.has(key)) return false;
+        seenAloc.add(key);
+        return true;
+      });
     }
     if (Array.isArray(data.historico)) {
-      historico = data.historico;
+      const seenHist = new Set();
+      historico = data.historico.filter(h => {
+        const key = `${h.data}|${h.tipo}|${h.itemNome}|${h.qtd}|${h.responsavel}`;
+        if (seenHist.has(key)) return false;
+        seenHist.add(key);
+        return true;
+      });
     }
     salvarCacheLocal();
     renderizarTudo();
@@ -680,6 +710,9 @@ async function sincronizarComSheets(notificar = false) {
     if (notificar) mostrarToast("☁️ Dados sincronizados com a planilha Google Sheets!");
   } catch (err) {
     console.warn("Leitura direta do Sheets bloqueada ou offline, usando cache local:", err);
+    materiais = agruparStands(deduplicarMateriais(materiais));
+    salvarCacheLocal();
+    renderizarTudo();
     setSyncStatus("☁️ Conectado (Cache)", "badge-gold");
     if (notificar) mostrarToast("ℹ️ Exibindo dados salvos localmente (verifique permissões do Web App).");
   }
@@ -734,6 +767,7 @@ function ehStandOuTenda(itemNome, cat) {
 function renderizarTudo() {
   let totalGeral = 0, totalDisp = 0, totalUso = 0, totalEsgotados = 0;
 
+  materiais = agruparStands(deduplicarMateriais(materiais));
   materiais.forEach(m => {
     const emUso = getQtdEmUso(m.id);
     const disp = Math.max(0, (Number(m.total) || 0) - emUso);
