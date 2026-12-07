@@ -379,6 +379,10 @@
           <div class="form-group">
             <label>Responsável pela Retirada</label>
             <input type="text" id="saida-resp" placeholder="Digite ou toque no nome abaixo" required>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp do Responsável (Opcional)</label>
+            <input type="tel" id="saida-fone" placeholder="Ex: 85999999999 (com DDD)">d>
             <div class="chips" id="chips-resp">
               <span class="chip" onclick="selecionarChip('saida-resp', 'Felipe Sousa')">Felipe Sousa</span>
               <span class="chip" onclick="selecionarChip('saida-resp', 'Ivanildo Almeida')">Ivanildo Almeida</span>
@@ -801,6 +805,7 @@ function renderizarTudo() {
       </div>
       <div class="item-actions">
         <button class="btn btn-green btn-sm" onclick="abrirModalDevolucao('${a.id}')">Devolver</button>
+        <button class="btn btn-outline btn-sm" style="border-color:#25D366;color:#128C7E;" onclick="enviarWhatsAppRetirada('${a.id}')">💬 WhatsApp</button>
       </div>
     </div>
   `;
@@ -966,6 +971,7 @@ function registrarSaida(e) {
   }
 
   const dataHora = agoraFormatado();
+  const fone = document.getElementById('saida-fone').value.trim();
   const novaAloc = {
     id: Date.now(),
     itemId: item.id,
@@ -973,6 +979,7 @@ function registrarSaida(e) {
     cat: item.cat,
     qtd,
     responsavel: resp,
+    fone,
     local,
     obs,
     devolucaoPrevista,
@@ -991,6 +998,7 @@ function registrarSaida(e) {
   });
 
   document.getElementById('saida-qtd').value = 1;
+  document.getElementById('saida-fone').value = '';
   document.getElementById('saida-obs').value = '';
   document.getElementById('saida-devolucao').value = '';
   salvarDados();
@@ -1199,6 +1207,23 @@ function agendarItemDoPDF(itemId) {
   enviarParaSheets({ acao: 'SAIDA', ...novaAloc });
   mostrarToast(`📅 Agendado: 1x ${item.nome}`);
   switchTab('painel');
+}
+
+
+function enviarWhatsAppRetirada(alocId) {
+  const a = alocacoes.find(x => String(x.id) === String(alocId));
+  if (!a) return;
+  const msg = `*SGROUP NACIONAL — COMPROVANTE DE RETIRADA*%0A` +
+    `📦 *Material:* ${encodeURIComponent(a.itemNome)} (${a.qtd} un.)%0A` +
+    `👤 *Responsável:* ${encodeURIComponent(a.responsavel)}%0A` +
+    `📍 *Local/Ação:* ${encodeURIComponent(a.local)}%0A` +
+    `🕒 *Saída:* ${encodeURIComponent(a.data)}%0A` +
+    (a.devolucaoPrevista ? `📅 *Previsão Devolução:* ${encodeURIComponent(a.devolucaoPrevista)}%0A` : '') +
+    (a.obs ? `📝 *Obs.:* ${encodeURIComponent(a.obs)}%0A` : '');
+  const digitos = String(a.fone || '').replace(/\D/g, '');
+  const numero = digitos ? (digitos.startsWith('55') ? digitos : '55' + digitos) : '';
+  const url = numero ? `https://wa.me/${numero}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  window.open(url, '_blank');
 }
 
 function copiarResumoWhatsApp() {
